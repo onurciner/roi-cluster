@@ -133,17 +133,8 @@
  *   volt      effect layer (shaders.js volt): the Volt theme's electric arcs, "signal" between "min" and "max" (the
  *             layout uses speed): a faint charge ring, then jagged bolts from the middle that switch on and reach
  *             further out as the value climbs; "color" / "color2" roles (accent / accent2), "trackColor" for the ring.
- *   aurum     effect layer (shaders.js aurum): the Aurum/Apex backdrop: a radial sunburst, rings, a diamond (Aurum)
- *             or hexagon (Apex) frame, speed and rev arcs; the layout's map window is cut with a gold rim.
- *   eclipse   effect layer (shaders.js eclipse): the Eclipse theme's whole backdrop: a dark eclipse disc, amber/ice
- *             corona, stars, speed and rev arcs, and the same cut-out navigation window.
- *   mapdash   effect layer (shaders.js mapdash): the Pulse theme's full-screen city map, cut away by the layout's
- *             full-panel "hole" while the Waze map is on (the top and bottom info bars stay on top).
- *   dial      effect layer (shaders.js dial): the Touring theme's round dial: ring, ticks, redline, needle and hub;
- *             "center" / "r" / "band" / "start" / "sweep" / "major" / "minor"; "signal" speed (the app's speed scale) or
- *             rpm (0..rpmMax, default 8000); "red": true for the redline. Numbers are text widgets round it.
- *   dial3d    the same dial with an inset face, a machined bevelled bezel, embossed ticks and a shadowed needle
- *             (Touring 3D); the same fields as dial.
+ *   aurum     effect layer (shaders.js aurum): the Aurum backdrop: a radial sunburst, rings, a diamond frame,
+ *             speed and rev arcs; the layout's map window is cut with a gold rim.
  *   coverbg   effect layer (shaders.js coverbg): Nocturne's right half, the online album cover blurred and stretched,
  *             fading into black; samples the 128x128 RGBA cover asset (u_cover, u_has) and cuts the map and gear holes.
  *   coverart  effect layer (shaders.js coverart): the sharp 128x128 online cover, from the same asset; a quiet vinyl
@@ -2507,45 +2498,6 @@ class HudApp {
             c.uniform(ref, 'u_rpm', [0]);
             c.uniform(ref, 'u_flash', [0]);
             c.uniform(ref, 'u_hex', [w.hex ? 1 : 0]);
-        } else if (w.type === 'eclipse') {
-            c.uniform(ref, 'u_size', [w.w, w.h]);
-            c.uniform(ref, 'u_bg', rgb(color(t, 'bg')));
-            c.uniform(ref, 'u_color', rgb(color(t, 'accent')));
-            c.uniform(ref, 'u_color2', rgb(color(t, 'accent2')));
-            c.uniform(ref, 'u_red', rgb(t.hot));
-            c.uniform(ref, 'u_hole', this._hole(w));
-            c.uniform(ref, 'u_holeR', [this._holeRadius(w)]);
-            c.uniform(ref, 'u_speed', [0]);
-            c.uniform(ref, 'u_rpm', [0]);
-            c.uniform(ref, 'u_flash', [0]);
-        } else if (w.type === 'mapdash') {
-            c.uniform(ref, 'u_size', [w.w, w.h]);
-            c.uniform(ref, 'u_bg', rgb(color(t, 'bg')));
-            c.uniform(ref, 'u_color', rgb(color(t, 'accent')));
-            c.uniform(ref, 'u_color2', rgb(color(t, 'accent2')));
-            c.uniform(ref, 'u_hole', this._hole(w));
-            c.uniform(ref, 'u_holeR', [this._holeRadius(w)]);
-            c.uniform(ref, 'u_hole2', this._hole2(w));
-            c.uniform(ref, 'u_hole2R', [this._hole2Radius(w)]);
-            c.uniform(ref, 'u_night', [this.nightOn ? 1 : 0]);
-        } else if (w.type === 'dial' || w.type === 'dial3d') {
-            c.uniform(ref, 'u_size', [w.w, w.h]);
-            c.uniform(ref, 'u_center', [w.center[0] - w.x, w.center[1] - w.y]);
-            c.uniform(ref, 'u_r', [w.r]);
-            c.uniform(ref, 'u_w', [w.band || 26]);
-            c.uniform(ref, 'u_start', [(w.start === undefined ? 225 : w.start) * Math.PI / 180]);
-            c.uniform(ref, 'u_sweep', [(w.sweep === undefined ? 270 : w.sweep) * Math.PI / 180]);
-            c.uniform(ref, 'u_major', [w.major || 8]);
-            c.uniform(ref, 'u_minor', [w.minor || 4]);
-            c.uniform(ref, 'u_redFrom', [w.red ? this._redMarks(w.rpmMax || 8000)[0] : -1]);
-            c.uniform(ref, 'u_color', rgb(color(t, w.color || 'fg')));
-            c.uniform(ref, 'u_track', rgba(color(t, w.trackColor || 'track')));
-            c.uniform(ref, 'u_red', rgb(color(t, w.redColor || 'hot')));
-            c.uniform(ref, 'u_needle', rgb(color(t, w.needleColor || 'fg')));
-            c.uniform(ref, 'u_hub', [w.hub || 5]);
-            c.uniform(ref, 'u_needleW', [w.needleW || 3]);
-            c.uniform(ref, 'u_value', [0]);
-            if (w.type === 'dial3d') c.uniform(ref, 'u_night', [this.nightOn ? 1 : 0]);
         } else if (w.type === 'coverbg') {
             c.uniform(ref, 'u_size', [w.w, w.h]);
             c.uniform(ref, 'u_has', [this.covers && this.covers.rgba() ? 1 : 0]);
@@ -3363,7 +3315,7 @@ class HudApp {
             x.last = key;
             x.c.uniform(x.ref, 'u_value', [q]);
             x.c.uniform(x.ref, 'u_flash', [this.flash ? 1 : 0]);
-        } else if (w.type === 'aurum' || w.type === 'eclipse') {
+        } else if (w.type === 'aurum') {
             const us = this.setting('units') === 'us';
             const sp = this._raw('speed'), rpm = this._raw('rpm');
             const q = (v) => Math.round(Math.min(1, Math.max(0, v)) * 500) / 500;
@@ -3376,20 +3328,6 @@ class HudApp {
             x.c.uniform(x.ref, 'u_rpm', [rv]);
             // the shader's u_hole is kept by _mapLive; no size change here
             x.c.uniform(x.ref, 'u_flash', [this.flash ? 1 : 0]);
-        } else if (w.type === 'dial' || w.type === 'dial3d') {
-            const us = this.setting('units') === 'us';
-            let v = 0;
-            if (w.signal === 'speed') {
-                const sp = this._raw('speed');
-                v = isNum(sp) ? scaleFrac(us ? sp * 0.621371 : sp, SPEED_SCALE[us ? 'us' : 'metric']) : 0;
-            } else {
-                const rpm = this._raw('rpm');
-                v = isNum(rpm) ? rpm / (w.rpmMax || 8000) : 0;
-            }
-            const q = Math.round(Math.min(1, Math.max(0, v)) * 1000) / 1000;
-            if (!force && q === x.last) return;
-            x.last = q;
-            x.c.uniform(x.ref, 'u_value', [q]);
         } else if (w.type === 'dog') {
             // walk only while the car stands; settle the gait over about half a second when it moves
             const sp = this._raw('speed');

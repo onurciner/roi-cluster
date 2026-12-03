@@ -39,13 +39,13 @@ only reads from the car.
 - **Aurum: the M8 cluster in gold.** The M8-style cards, bowed rev blades and M stripes frame the Dusk Drive map in the
   middle; the fuel dial, speed, gear and drive mode move to the left card, and the right column carries the cover-and-lyrics
   media window with the news card below it.
-- **Now playing.** Sport, M view, Vector, Noir, Cockpit, Aurum, Apex, Eclipse, Pulse, Touring, Touring 3D, Paw, Horizon, Nocturne, Dusk and Dusk Drive show the car's own media:
-  title, artist, elapsed and remaining time; Sport, Vector, Cockpit, Apex, Eclipse, Pulse, Touring and Touring 3D also draw a record and progress line.
+- **Now playing.** Sport, M view, Vector, Cockpit, Aurum, Paw, Horizon, Nocturne, Dusk and Dusk Drive show the car's own media:
+  title, artist, elapsed and remaining time; Sport, Vector and Cockpit also draw a record and progress line.
   Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum look for the album cover in this order: Deezer, iTunes, MusicBrainz/Cover Art Archive,
   then the car's own COVER_FILE (the phone's artwork, no internet needed); they decode and cache it, and can show
   synced lyrics from LRCLIB (only the title and artist are sent): the current line and the next four beside the cover.
   Nocturne, Dusk and Dusk Drive also blur the cover across half the stage.
-- **Ankara weather.** Apex, Eclipse, Pulse, Touring, Paw, Horizon, Dusk and Dusk Drive use Open-Meteo's current Ankara weather
+- **Ankara weather.** Paw, Horizon, Dusk and Dusk Drive use Open-Meteo's current Ankara weather
   (no key): temperature, the day's high and low and a condition icon, refreshed every 15 minutes and cached; Dusk
   shows the condition and temperature in its left weather line, Dusk Drive just under the map on the track progress bar's line. The "Ankara weather (online)" setting turns it off;
   it needs the head unit's internet, and stays hidden without it.
@@ -89,14 +89,8 @@ only reads from the car.
 | **Atlas** | The left half is a trip panel: clock, average speed, range, outside temperature and fuel; speed, gear and a compact readout stack sit on the right. |
 | **Volt** | Pikachu-yellow electric arcs that gather and reach further out as the speed climbs, with a rev ring and a little mascot. |
 | **Twin** | Two round dials: a speed arc on the left, a segmented rev arc around the gear on the right, and a calm centre column. |
-| **Pulse** | A full-screen city backdrop with top and bottom bars for next-turn navigation, media, shift lights, drive mode, speed/gear, clock, outside temperature and Ankara weather, and a Journey card in the middle. |
-| **Touring** | Classic twin dials with thin chrome rims and numbers inside, around a centre Journey card: a rev counter with gear and fuel on the left, a speedometer on the right, media/weather above, and clock/range/temperature below. |
-| **Touring 3D** | The same thin classic dials with a subtle 3D chrome edge, strong soft shadows on both dials, inset black faces, embossed ticks and shadowed needles, around a larger centre Journey card whose sides tuck under the dials; a framed now-playing card (record, title, artist, progress, times) hangs over it. |
-| **Noir** | Warm gold on black: one huge thin speed under a rev arch, local time and range, and the now playing line. |
 | **Cockpit** | An iDrive 7-style three-card view: a Journey card on the left, shift lights/speed/drive data in the middle, and now playing on the right. |
 | **Aurum** | The M8-style cluster in the warm gold palette: black cards, bowed rev blades and the M stripes frame the Dusk Drive map in the middle; the fuel dial, speed, gear and drive mode move to the left card, and the right column carries the Dusk Drive media window (album cover, five synced lyric lines and track times) with the news card below it. |
-| **Apex** | The midnight-blue showpiece: a hexagonal frame and cyan/ice accents, with a floating Journey card, tyres, G-meter, media, 0-60 timer, boost, range and Ankara weather. |
-| **Eclipse** | A deep indigo night in three horizontal bands: a header with a Journey card, the ECLIPSE wordmark and now playing; a dark eclipse disc with an amber/ice corona, a tight lit speed/rev ring, tyres and the G-meter; and a bottom console with fuel, shift, 0-60, boost, average and the Ankara weather line. |
 | **Paw** | A sunny dog park, edge to edge: a blue sky with soft clouds, trees, a green meadow, a sandy path and a tennis ball, behind frosted glass cards. The centre card is the car's map slot with the next turn in its header; the left card is speed, gear and drive mode, the right card draws the album cover, with five synced lyric lines beside it and the theme's title, artist and progress below. Fuel/range, Ankara weather, 0-60 and tyre pressures sit in four glass cards, with clock, range and outside temperature in a glass bar, and a little dog that stands on the card tops while you drive and wanders when you stop. |
 | **Horizon** | A weather-driven sky, edge to edge: a sun or moon, stars, layered clouds, rain, snow, fog or a storm, with distant hills. A circular speed halo with speed and rpm arcs on the left, the map slot in the middle, album cover and five synced lyric lines on the right with the song and artist below, and a glass flight deck with Ankara weather, range, fuel, tyre pressures and the 0-60 timer. |
 | **Nocturne** | A black, windowless music stage. The right half is the album cover, blurred and stretched into a soft black gradient; the sharp 128×128 cover, title, artist and five synced lyric lines float over it. Silver speed arcs on the left with gear, drive mode, average, range and fuel, a borderless map in the middle, no boxes or glass cards. |
@@ -131,18 +125,8 @@ only reads from the car.
   </tr>
   <tr>
     <td align="center" width="33%"><img src="docs/images/cluster-twin.png" width="100%" alt="Twin theme"><br><sub><b>Twin</b></sub></td>
-    <td align="center" width="33%"><img src="docs/images/cluster-pulse.png" width="100%" alt="Pulse theme"><br><sub><b>Pulse</b></sub></td>
-    <td align="center" width="33%"><img src="docs/images/cluster-touring.png" width="100%" alt="Touring theme"><br><sub><b>Touring</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><img src="docs/images/cluster-touring3d.png" width="100%" alt="Touring 3D theme"><br><sub><b>Touring 3D</b></sub></td>
-    <td align="center" width="33%"><img src="docs/images/cluster-noir.png" width="100%" alt="Noir theme"><br><sub><b>Noir</b></sub></td>
     <td align="center" width="33%"><img src="docs/images/cluster-cockpit.png" width="100%" alt="Cockpit theme"><br><sub><b>Cockpit</b></sub></td>
-  </tr>
-  <tr>
     <td align="center" width="33%"><img src="docs/images/cluster-aurum.png" width="100%" alt="Aurum theme"><br><sub><b>Aurum</b></sub></td>
-    <td align="center" width="33%"><img src="docs/images/cluster-apex.png" width="100%" alt="Apex theme"><br><sub><b>Apex</b></sub></td>
-    <td align="center" width="33%"><img src="docs/images/cluster-eclipse.png" width="100%" alt="Eclipse theme"><br><sub><b>Eclipse</b></sub></td>
   </tr>
   <tr>
     <td align="center" width="33%"><img src="docs/images/cluster-paw.png" width="100%" alt="Paw theme"><br><sub><b>Paw</b></sub></td>
@@ -164,8 +148,8 @@ only reads from the car.
 ## What it can show
 
 - **Navigation:** GT3, M view, Aurum, Paw, Horizon, Nocturne, Dusk and Dusk Drive open the car's map slot (BMW's map or the phone map from Maps on cluster); the other themes show a Journey card with average speed, range, outside temperature, the 0-60 best, fuel and the weather.
-- **Media:** now playing from the head unit, with title, artist and track progress in Vector, Noir,
-  Cockpit, Aurum, Apex, Eclipse, Pulse, Touring and Touring 3D. Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum draw the album cover
+- **Media:** now playing from the head unit, with title, artist and track progress in Vector,
+  Cockpit and Aurum. Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum draw the album cover
   (Deezer, iTunes, MusicBrainz, then the car's own COVER_FILE) and can show synced lyrics from LRCLIB in the same
   card; Nocturne, Dusk and Dusk Drive also fill half the screen with a blurred copy.
 - **Engine and drive:** rpm, speed, gear and shifter programme, drive mode, boost, intake air,

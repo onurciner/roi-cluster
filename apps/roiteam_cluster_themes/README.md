@@ -2,7 +2,7 @@
 
 <img src="icon.png" width="72" align="left" alt="Cluster Themes icon">
 
-> **Cluster Themes is [bimmer-lab](https://github.com/bimmer-lab/apps)'s app, and all credit for it goes to bimmer-lab**: the themes, the centre-screen page, the drawing engine (`shared/`), the bench and the tools are their work, with the projects they build on listed in [NOTICE](NOTICE). Everything from [Themes](#themes) on is bimmer-lab's own text, except the Atlas, Volt, Twin, Pulse, Touring, Touring 3D, Noir, Cockpit, Aurum, Apex, Eclipse, Horizon, Nocturne, Dusk, Dusk Drive and Paw sections and Vector's directions paragraph; the issue numbers in it are their repository's.
+> **Cluster Themes is [bimmer-lab](https://github.com/bimmer-lab/apps)'s app, and all credit for it goes to bimmer-lab**: the themes, the centre-screen page, the drawing engine (`shared/`), the bench and the tools are their work, with the projects they build on listed in [NOTICE](NOTICE). Everything from [Themes](#themes) on is bimmer-lab's own text, except the Atlas, Volt, Twin, Cockpit, Aurum, Horizon, Nocturne, Dusk, Dusk Drive and Paw sections and Vector's directions paragraph; the issue numbers in it are their repository's.
 >
 > iDrive 7 only. Install **cluster-render** 0.5.1 or newer first (Store source `robertnisipeanu/idrive-apps`).
 
@@ -148,34 +148,6 @@ Two round dials and one calm centre column: a speed arc with its peak dot on the
 
 <p align="center"><img src="../../docs/images/cluster-twin.png" width="900" alt="Twin theme"></p>
 
-### Pulse
-
-A full-screen city backdrop with a **Journey** card over it: average speed, range, outside temperature, 0-60 best, fuel and the weather. The city is a drawn backdrop, not a live navigation map.
-
-- **Top bar:** the next turn (BMW navigation, CarPlay with Apple Maps, or Android Auto) or a NAVIGATION / WAZE MAP label, the shift lights, and now playing (or this drive's average).
-- **Bottom bar:** the drive mode, fuel and range, the huge speed and gear, the clock and outside temperature, and the Ankara weather line.
-- **Journey:** the card in the middle carries average speed, range, outside temperature, the 0-60 best, fuel and the Ankara weather; the top and bottom bars keep navigation, media, speed/gear, clock and the drive data.
-
-<p align="center"><img src="../../docs/images/cluster-pulse.png" width="900" alt="Pulse theme"></p>
-
-### Touring
-
-Classic twin dials around a centre **Journey** card, after BMW's own Live Cockpit: thin chrome rims, black faces, the numbers inside the rims and thin needles. The left dial is the rev counter (0-8) with the gear, AUTO and a small fuel bar; the right dial is the speedometer on the car's speed scale. The middle carries average speed, range, outside temperature, the 0-60 best, fuel and weather, with now playing and the Ankara weather in its top strip; the clock, range and outside temperature run along the bottom. No oil, coolant, torque or power readouts.
-
-<p align="center"><img src="../../docs/images/cluster-touring.png" width="900" alt="Touring theme"></p>
-
-### Touring 3D
-
-The same thin classic dials with a subtle chrome edge: an inset black face, a fine chrome rim with a top-left highlight, embossed ticks, shadowed needles and a strong soft shadow around each dial, on both sides. No thick bezel. The centre is a **Journey** card (average speed, range, outside temperature, 0-60 best, fuel and weather); a framed now-playing card hangs a little over it with a record, title, artist, progress and times (NO MEDIA when nothing plays); the bottom strip is the clock, range and outside temperature. No oil, coolant, torque or power readouts.
-
-<p align="center"><img src="../../docs/images/cluster-touring3d.png" width="900" alt="Touring 3D theme"></p>
-
-### Noir
-
-Warm gold on black. One huge thin speed under a wide rev arch, the gear in a small gold frame, local time and range on the left, engine readings on the right, and the now playing line (or this drive's average) under a thin rule.
-
-<p align="center"><img src="../../docs/images/cluster-noir.png" width="900" alt="Noir theme"></p>
-
 ### Cockpit
 
 A calmer, iDrive 7-style Live Cockpit: three cool-blue cards under one black screen. The left card is a **Journey** card: average speed, range, outside temperature, 0-60 best, fuel and weather. The middle card carries the shift lights, rev bar, speed, gear and the drive readouts. The right card is **now playing**, with a spinning record, the song's title and artist, and the track's progress.
@@ -193,20 +165,6 @@ The M8-style cluster in the warm gold palette. Black cards, bowed rev blades and
 - **Bottom:** the clock, range and outside temperature, with BMW's own gear letter.
 
 No setup rows, no oil dial and no readout slots. The gold palette, the left speed/gear, the middle map and the right media-and-news column are the difference from the M theme.
-
-### Apex
-
-The midnight-blue showpiece. A deep navy backdrop with a hexagonal frame and cyan/ice accents: a radial sunburst, lit speed
-and rev arcs, a Journey card and tyres on the left, now playing and the 0-60 timer on the right, and the G-meter beside the
-gear. The Ankara weather line sits under boost and intake. No card grid; no oil, coolant, torque or power readouts.
-
-<p align="center"><img src="../../docs/images/cluster-apex.png" width="900" alt="Apex theme"></p>
-
-### Eclipse
-
-A deep indigo night in three horizontal bands, not another side-column layout. The header carries a Journey card, the ECLIPSE wordmark with the drive mode, and now playing; the hero is one dark eclipse disc with an amber/ice corona, a tight lit speed/rev ring, the huge speed and gear, with all four tyres floating left and the G-meter right; the console across the bottom carries fuel and range, the shift data, the 0-60 timer, boost and intake, average speed, the best G and the Ankara weather line. No card grid, no oil, coolant, torque or power readouts; the holiday decorations and DEMO tag stay.
-
-<p align="center"><img src="../../docs/images/cluster-eclipse.png" width="900" alt="Eclipse theme"></p>
 
 ### Paw
 
@@ -281,7 +239,7 @@ The cover and lyrics use the same online sources and cache as Dusk. No oil, cool
 
 ### Weather
 
-Apex, Eclipse, Pulse, Touring, Paw, Horizon, Dusk and Dusk Drive use Ankara's current weather. The themes with a flight deck show the temperature, the day's high and low and a small condition icon; Dusk shows the condition and temperature in its left weather line, and Dusk Drive just under its map, level with the track progress bar. It comes from [Open-Meteo](https://open-meteo.com) (no account and no key; only Ankara's coordinates are sent), refreshes every 15 minutes and keeps the last answer in the app's data folder. **Ankara weather (online)** in Settings turns it off. Without internet the line stays hidden; an answer older than 6 hours is not shown. Weather data by [Open-Meteo.com](https://open-meteo.com), CC BY 4.0.
+Paw, Horizon, Dusk and Dusk Drive use Ankara's current weather. The themes with a flight deck show the temperature, the day's high and low and a small condition icon; Dusk shows the condition and temperature in its left weather line, and Dusk Drive just under its map, level with the track progress bar. It comes from [Open-Meteo](https://open-meteo.com) (no account and no key; only Ankara's coordinates are sent), refreshes every 15 minutes and keeps the last answer in the app's data folder. **Ankara weather (online)** in Settings turns it off. Without internet the line stays hidden; an answer older than 6 hours is not shown. Weather data by [Open-Meteo.com](https://open-meteo.com), CC BY 4.0.
 
 ### News
 
@@ -299,7 +257,7 @@ Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum try four sources in o
 
 Saved covers are capped at 60 files / 8 MB and older than 60 days; saved lyrics at 40 songs. The **Map** tab shows the current size and has a **Clear cache** button. Clearing deletes the saved files but leaves the current cover and lyric line on screen; the next song fetches again.
 
-GT3, M view, Aurum, Paw, Horizon, Nocturne, Dusk and Dusk Drive open a window over the car's fixed map slot (BMW's own map or the phone map from Maps on cluster). The themes that used to open a map window now show a Journey card instead: average speed, range, outside temperature, 0-60 best, fuel and weather. Minimal, Track, Drag, Rally, Retro 80s, Cruise, Dyno, Volt, Twin and Noir have neither.
+GT3, M view, Aurum, Paw, Horizon, Nocturne, Dusk and Dusk Drive open a window over the car's fixed map slot (BMW's own map or the phone map from Maps on cluster). The themes that used to open a map window now show a Journey card instead: average speed, range, outside temperature, 0-60 best, fuel and weather. Minimal, Track, Drag, Rally, Retro 80s, Cruise, Dyno, Volt and Twin have neither.
 
 More themes are on the way.
 
@@ -316,7 +274,7 @@ More themes are on the way.
 - **Readouts:** pick which car sensor each GT3, M, Track, Drag, Rally, Retro 80s or Dyno readout shows (speed, rpm, boost, temperatures, tyres, fuel, g, power and more). Plug-in hybrids can also show **Hybrid battery**, the high-voltage battery's charge in % (not yet checked on a hybrid).
 - **Show map inside the theme:** GT3, M view, Aurum, Paw, Horizon, Nocturne, Dusk and Dusk Drive open a window over the cluster's map slot. Set Instrument cluster > Central display area to Map view. The slot shows BMW's own map, or the phone map from Maps on cluster (Waze, Apple Maps or Google Maps from CarPlay / Android Auto). The themes that used to open a map window now show a Journey card instead; nothing needs to be installed for it.
 - **Directions in the cluster:** Vector's middle shows the next turn, distance, street and lanes from BMW's navigation, CarPlay (Apple Maps) or Android Auto. While a route runs, near turns, or off. Waze sends no turns to the car; in GT3, M view, Aurum, Paw, Horizon, Nocturne, Dusk and Dusk Drive its map fills the map slot, and the other themes keep their Journey cards.
-- **Ankara weather (online):** Apex, Eclipse, Pulse, Touring, Paw, Horizon, Dusk and Dusk Drive use Open-Meteo's current Ankara weather (temperature and condition; the flight-deck themes also show high/low and an icon). On by default; turn it off to stop the requests. Needs the head unit's internet.
+- **Ankara weather (online):** Paw, Horizon, Dusk and Dusk Drive use Open-Meteo's current Ankara weather (temperature and condition; the flight-deck themes also show high/low and an icon). On by default; turn it off to stop the requests. Needs the head unit's internet.
 - **Show news (online):** the Dusk Drive and Aurum news cards fetch technology, science and sport RSS every 30 minutes, cache up to 1200 headlines (about 600 per language) and rotate one a minute. On by default; needs the head unit's internet through the Store's uplink.
 - **News language:** English (BBC News) or Türkçe (Webtekno and TRT Haber). English by default.
 - **Scroll news headlines:** switches both news cards from three static lines to one smooth shader ticker at 55 px/s with soft edges. Off by default; needs **Show news (online)** on.

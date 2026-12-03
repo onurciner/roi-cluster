@@ -1,6 +1,6 @@
 'use strict';
 /**
- * weather.js - the Ankara weather line in the showpiece themes (Aurum, Apex, Eclipse).
+ * weather.js - the Ankara weather line in the themes that show it (Aurum, Paw, Horizon, Dusk, Dusk Drive).
  *
  * The car's own signals have no forecast, only the outside temperature (hud.js {{ambient}}). This asks
  * Open-Meteo (open-meteo.com, no key, no account) for the current weather in Ankara every 15 minutes,

@@ -108,7 +108,7 @@ def main():
         post(port, '/setting', {'key': 'mapInTheme', 'value': False})
     if 'hudTheme' in defaults:       # HUD Widgets: the day colours too (Auto shot after sunset came out Night)
         post(port, '/setting', {'key': 'hudTheme', 'value': defaults.get('dayTheme') or 'classic'})
-    # a fake route so Vector/Pulse show the next turn, and Comfort so the drive-mode readouts are not empty
+    # a fake route so Vector shows the next turn, and Comfort so the drive-mode readouts are not empty
     post(port, '/nav', {'scenario': 'turn'})
     post(port, '/drive', {'value': 4})
     try:

@@ -262,48 +262,6 @@ const THEMES = {
         bg: [0, 0, 0, 255], panel: [0, 0, 0, 255], line: [82, 88, 98, 255], head: [236, 40, 52, 255],
         ink: [12, 12, 14, 255], accent: [236, 40, 52, 255], well: [0, 0, 0, 255],
     },
-    // Pulse (layout pulse.json): a full-screen city map. Black top and bottom bars carry navigation, media and
-    // the drive data; with the Waze map on, the whole background is the live map (the mapdash layer's u_hole).
-    pulse: {
-        name: 'Pulse',
-        fg: [245, 248, 255, 255], dim: [150, 166, 186, 255], track: [26, 36, 48, 255], arc: [80, 200, 255, 255],
-        glow: 0, stripe: false,
-        bar: { low: [80, 200, 255], mid: [240, 248, 255], high: [255, 42, 42], midAt: 'shift' },
-        rev: { from: [80, 200, 255], to: [240, 248, 255] },
-        bg: [5, 8, 12, 255], panel: [5, 8, 12, 240], line: [56, 72, 90, 255], head: [80, 200, 255, 255],
-        ink: [8, 12, 18, 255], accent: [80, 200, 255, 255], accent2: [255, 120, 90, 255], well: [5, 8, 12, 255],
-    },
-    // Touring (layout touring.json): two round dials around a centre Waze map, after BMW's classic Live Cockpit.
-    touring: {
-        name: 'Touring',
-        fg: [245, 246, 248, 255], dim: [150, 154, 162, 255], track: [38, 41, 48, 255], arc: [236, 40, 52, 255],
-        glow: 0, stripe: false,
-        bar: { low: [245, 246, 248], mid: [255, 196, 0], high: [255, 42, 42], midAt: 'shift' },
-        rev: { from: [245, 246, 248], to: [236, 40, 52] },
-        bg: [0, 0, 0, 255], panel: [0, 0, 0, 240], line: [70, 74, 82, 255], head: [236, 40, 52, 255],
-        ink: [10, 10, 12, 255], accent: [80, 160, 255, 255], accent2: [236, 40, 52, 255], well: [0, 0, 0, 255],
-    },
-    // Touring 3D (layout touring3d.json): the Touring composition with machined, bevelled 3D dials.
-    touring3d: {
-        name: 'Touring 3D',
-        fg: [245, 246, 248, 255], dim: [150, 154, 162, 255], track: [38, 41, 48, 255], arc: [236, 40, 52, 255],
-        glow: 0, stripe: false,
-        bar: { low: [245, 246, 248], mid: [255, 196, 0], high: [255, 42, 42], midAt: 'shift' },
-        rev: { from: [245, 246, 248], to: [236, 40, 52] },
-        bg: [0, 0, 0, 255], panel: [0, 0, 0, 240], line: [70, 74, 82, 255], head: [236, 40, 52, 255],
-        ink: [10, 10, 12, 255], accent: [80, 160, 255, 255], accent2: [236, 40, 52, 255], well: [0, 0, 0, 255],
-        shadow: [0, 0, 0, 130],
-    },
-    // Noir (layout noir.json): warm gold on black, one huge thin speed and the now playing line.
-    noir: {
-        name: 'Noir',
-        fg: [246, 239, 222, 255], dim: [158, 146, 122, 255], track: [54, 48, 34, 255], arc: [214, 178, 96, 255],
-        glow: 0, stripe: false,
-        bar: { low: [214, 178, 96], mid: [246, 239, 222], high: [255, 42, 42], midAt: 'shift' },
-        rev: { from: [214, 178, 96], to: [214, 178, 96] },
-        bg: [0, 0, 0, 255], panel: [0, 0, 0, 255], line: [92, 82, 58, 255], head: [214, 178, 96, 255],
-        ink: [18, 14, 8, 255], accent: [214, 178, 96, 255], well: [0, 0, 0, 255],
-    },
     // Aurum (layout aurum.json): a showpiece in warm black and champagne. A light ribbon carries the revs, the
     // centre has the huge speed, gear and G-meter, navigation and tyres sit left, media and the 0-60 timer right.
     aurum: {
@@ -316,29 +274,6 @@ const THEMES = {
         ink: [248, 241, 226, 255], accent: [226, 188, 114, 255], accent2: [255, 236, 188, 255],
         well: [0, 0, 0, 255],
         ribbon: { stops: [[226, 188, 114], [255, 246, 222], [255, 212, 132], [255, 122, 72], [255, 42, 42]], at: [0.55, 0.78, 0.92, 1] },
-    },
-    // Apex (layout apex.json): the Aurum showpiece in a sporty midnight blue, with a hexagon frame and cyan/ice
-    // accents. Same floating data, different mood.
-    apex: {
-        name: 'Apex',
-        fg: [238, 248, 255, 255], dim: [142, 170, 200, 255], track: [30, 48, 72, 255], arc: [58, 214, 255, 255],
-        glow: 0, stripe: false,
-        bar: { low: [58, 214, 255], mid: [184, 240, 255], high: [255, 42, 42], midAt: 'shift' },
-        rev: { from: [58, 214, 255], to: [184, 240, 255] },
-        bg: [2, 8, 20, 255], panel: [2, 8, 20, 255], line: [40, 88, 130, 255], head: [10, 44, 78, 255],
-        ink: [240, 250, 255, 255], accent: [58, 214, 255, 255], accent2: [184, 240, 255, 255], well: [2, 8, 20, 255],
-        ribbon: { stops: [[58, 214, 255], [220, 248, 255], [120, 220, 255], [255, 120, 90], [255, 42, 42]], at: [0.55, 0.78, 0.92, 1] },
-    },
-    // Eclipse (layout eclipse.json): a deep indigo night with an amber/ice eclipse corona around the speed.
-    eclipse: {
-        name: 'Eclipse',
-        fg: [246, 240, 228, 255], dim: [164, 154, 178, 255], track: [46, 38, 66, 255], arc: [255, 186, 92, 255],
-        glow: 0, stripe: false,
-        bar: { low: [255, 186, 92], mid: [128, 218, 255], high: [255, 42, 42], midAt: 'shift' },
-        rev: { from: [255, 186, 92], to: [128, 218, 255] },
-        bg: [6, 4, 16, 255], panel: [6, 4, 16, 255], line: [82, 66, 112, 255], head: [56, 38, 82, 255],
-        ink: [248, 242, 230, 255], accent: [255, 186, 92, 255], accent2: [128, 218, 255, 255], well: [6, 4, 16, 255],
-        ribbon: { stops: [[255, 186, 92], [255, 246, 214], [128, 218, 255], [255, 120, 90], [255, 42, 42]], at: [0.55, 0.78, 0.92, 1] },
     },
     // Paw (layout paw.json): a sunny park behind frosted glass cards. The sky, clouds, trees, path and ball are
     // drawn by shaders.js park; each card is the same scene, blurred, under a dark green tint and a warm border.
