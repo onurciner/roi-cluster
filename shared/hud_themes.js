@@ -300,7 +300,7 @@ const THEMES = {
         ink: [4, 10, 20, 255], accent: [118, 216, 255, 255], accent2: [255, 190, 104, 255], well: [6, 14, 28, 200],
         glass: [8, 20, 38, 190], shadow: [0, 0, 0, 120],
     },
-    // Nocturne (layout nocturne.json): a black, windowless stage. The right half is the online album cover, blurred
+    // Nocturne (layout nocturne.json): a black, windowless stage. The right half is the album cover, blurred
     // and stretched into black; the sharp cover, lyrics and song text float there. A silver speed arc and a clean
     // central map live on the black side.
     nocturne: {

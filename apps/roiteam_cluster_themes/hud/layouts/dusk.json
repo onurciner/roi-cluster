@@ -5,7 +5,7 @@
   "mapSlot": true,
   "mapLive": true,
   "packWaste": 5,
-  "_about": "Dusk: Horizon's weather sky meets Nocturne's black music stage. The left speed arcs sit over a live weather and day/night sky that fades into black before the map; the right half is Nocturne's blurred online album cover, with the sharp cover, title, artist and five synced lyric lines. The top right carries the two team crests facing each other inside a soft-cornered horizontal card, the score or '-' between them and the Turkish date/time below, from ESPN's public scoreboard. The car's map slot sits borderless in the middle, with the clock high above the map (y 40) and the date just below it, and the black stage carries progress and track times. No boxes, no glass windows, no oil, coolant, torque or power readouts.",
+  "_about": "Dusk: Horizon's weather sky meets Nocturne's black music stage. The left speed arcs sit over a live weather and day/night sky that fades into black before the map; the right half is Nocturne's blurred album cover, with the sharp cover, title, artist and five synced lyric lines. The top right carries the two team crests facing each other inside a soft-cornered horizontal card, the score or '-' between them and the Turkish date/time below, from ESPN's public scoreboard. The car's map slot sits borderless in the middle, with the clock high above the map (y 40) and the date just below it, and the black stage carries progress and track times. No boxes, no glass windows, no oil, coolant, torque or power readouts.",
   "widgets": [
     {
       "id": "bg",

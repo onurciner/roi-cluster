@@ -135,7 +135,7 @@
  *             further out as the value climbs; "color" / "color2" roles (accent / accent2), "trackColor" for the ring.
  *   aurum     effect layer (shaders.js aurum): the Aurum backdrop: a radial sunburst, rings, a diamond frame,
  *             speed and rev arcs; the layout's map window is cut with a gold rim.
- *   coverbg   effect layer (shaders.js coverbg): Nocturne's right half, the online album cover blurred and stretched,
+ *   coverbg   effect layer (shaders.js coverbg): Nocturne's right half, the album cover (car first, then online) blurred and stretched,
  *             fading into black; samples the 128x128 RGBA cover asset (u_cover, u_has) and cuts the map and gear holes.
  *   coverart  effect layer (shaders.js coverart): the sharp 128x128 online cover, from the same asset; a quiet vinyl
  *             placeholder while there is no answer.
@@ -215,7 +215,7 @@
  * is not enough when a full-screen map or wallpaper still covers the letter, and BMW then draws its black box over
  * the theme (x 1406-1597, y 342-419).
  * "hole3" / "hole3When" / "hole3Radius" / "hole3Inset": a third see-through window (no current layout uses it;
- * Paw/Horizon/Nocturne draw the online album cover with the "coverart" layer instead).
+ * Paw/Horizon/Nocturne draw the album cover with the "coverart" layer instead).
  * "themes": [...] shows it only in those themes. Text "color2": a second role, the colour at the bottom
  * of the box (a top-to-bottom gradient, the chrome look). Text: "hotWhen": "now" turns it the shift red
  * at the shift point; "coldWhen": "cold" turns it blue while the cold guard lowers the shift point.
@@ -616,13 +616,13 @@ class HudApp {
         // the Paw media card's synced lyrics (lyrics.js): LRCLIB, no key, the "lyrics" setting turns it off
         this.lyrics = new Lyrics({ dataDir: ctx.dataDir }, this.log, () => this._guard('lyrics', () => this._lyricsChanged()));
         this.needsLyrics = false;         // a shown widget uses {{lyric...}}
-        // the Nocturne media half's online album art (covers.js): Deezer / iTunes, cached as 128x128 RGBA
+        // the media cards' album art (covers.js): the car's COVER_FILE first, then online, cached as 128x128 RGBA
         this.covers = new Covers({ dataDir: ctx.dataDir }, this.log, () => this._guard('covers', () => this._coversChanged()));
         this.needsCovers = false;         // a shown widget uses the online cover
         this.coverTex = new Map();        // connection -> { ref, c } RGBA asset
         this.tickerTex = new Map();       // connection:widget:font -> { ref, c, cellH, last, loopW } R8 text mask
         this.coverBlank = Buffer.alloc(128 * 128 * 4, 0);
-        // BMW's MediaPlayer currentItemMetadata names the phone's own cover file (COVER_FILE): covers.js tries it last
+        // BMW's MediaPlayer currentItemMetadata names the phone's own cover file (COVER_FILE): covers.js tries it first
         this.mediaPlayer = new MediaPlayer(ctx.signals, this.log, () => this._guard('media player', () => this._mediaPlayerChanged()));
         this.mediaPlayerSeen = '';        // the MediaPlayer title/artist/cover already used for this song
         // Dusk's Galatasaray scoreboard: the next match and its live score/minute (galatasaray.js)
@@ -2047,7 +2047,7 @@ class HudApp {
         // synced lyrics are only fetched while the shown layout actually draws a lyric line (Paw)
         this.needsLyrics = shown.some((w) => typeof w.text === 'string' && /\{\{lyric(Now|Next|Next2|Next3|Next4)\}\}/.test(w.text));
         this._lyricsWant();
-        // the online album cover is only fetched when the layout draws one (Nocturne)
+        // the album cover is only fetched when the layout draws one (Nocturne)
         this.needsCovers = shown.some((w) => w.type === 'coverbg' || w.type === 'coverart');
         this._coversWant();
         // the Galatasaray scoreboard is only fetched while Dusk shows its {{gs...}} texts
@@ -2769,7 +2769,7 @@ class HudApp {
      * Now playing from HmiMediaState: playerMetadata (two lines, each tagged TITLE / ARTIST / ALBUM, or three rows)
      * and trackProgress (elapsed, total). Only the front screen's (sink FRONT). The first few values are logged, so a
      * car's log shows what it really sends (the time unit, which source fills it). A COVER_FILE in this value, rare,
-     * is used for the last cover fallback too.
+     * is used as the first cover source too.
      */
     _mediaFeed(kind, v) {
         if (!v || typeof v !== 'object') return;
@@ -2947,7 +2947,7 @@ class HudApp {
         return p;
     }
 
-    /** New MediaPlayer metadata: a COVER_FILE may have arrived after the online lookups failed. */
+    /** New MediaPlayer metadata: a late COVER_FILE replaces an online cover. */
     _mediaPlayerChanged() {
         const p = this._mediaPlayerTrack();
         if (!p) return;

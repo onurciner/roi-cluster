@@ -4,10 +4,11 @@
  *
  * HmiMediaState gives the cluster the title, artist and progress, but not the artwork. BMW's MediaPlayer also
  * publishes currentItemMetadata, and for a phone source that list can carry COVER_FILE: the path of the JPEG/PNG
- * the head unit wrote on its RAM disk. That file is the picture the phone really sent, so covers.js tries it last,
- * after Deezer, iTunes and MusicBrainz.
+ * the head unit wrote for the phone's artwork. CarPlay writes a JPEG on its RAM disk; Android Auto writes a PNG
+ * in the projected-mode cache. That file is the picture the phone really sent, so covers.js tries it first, before
+ * Deezer, iTunes and MusicBrainz.
  *
- * The interface has one instance per source (CarPlayMedia, Bluetooth, USB...), and none is named "1". Like the apps
+ * The interface has one instance per source (CarPlayMedia, AndroidAutoProjected, Bluetooth, USB...), and none is named "1". Like the apps
  * that read it, this module takes its instance list and fields from the generated SOME/IP config and subscribes to
  * all of them. It only reads.
  *
@@ -20,7 +21,7 @@
 const IFACE = 'de.bmw.infotainment.entertainment.mediaplayer.MediaPlayer';
 const FIELDS = ['currentItemMetadata'];
 const EXTRA_FIELDS = /(cover|artwork)/i;
-const FALLBACK_INSTANCES = ['CarPlayMedia', 'BluetoothMedia', 'USBMedia'];
+const FALLBACK_INSTANCES = ['CarPlayMedia', 'AndroidAutoProjected', 'BluetoothMedia', 'USBMedia'];
 const MAX_DEPTH = 5;
 
 function shortName(iface) { return iface.split('.').pop(); }
@@ -83,16 +84,25 @@ function pick(o, re) {
     return k ? o[k].trim() : '';
 }
 
-/** The car's cover path in a metadata value, or ''. Only its own RAM disk is accepted. */
+// CarPlay's JPEG RAM disk and Android Auto's projected-mode PNG cache; no other path is a car cover.
+const CAR_COVER = /^\/(?:tmp\/mediaramdisk[^/]*|var\/cache\/projectedmodes)(?:\/[^/]+)*\.(?:jpe?g|png)$/i;
+
+/** Whether a metadata path is a car cover file the app may read. */
+function isCarCover(file) {
+    const s = String(file === undefined || file === null ? '' : file);
+    return CAR_COVER.test(s) && !/(^|\/)\.\.(\/|$)/.test(s);
+}
+
+/** The car's cover path in a metadata value, or ''. Only its own RAM disk or projected-mode cache is accepted. */
 function coverPathOf(value) {
     const v = normalize(value);
     let found = '';
     const walk = (o, depth) => {
-        if (found || !o || typeof o !== 'object' || depth > MAX_DEPTH + 1) return;
+        if (found || !o || typeof o !== 'object' || Buffer.isBuffer(o) || depth > MAX_DEPTH + 1) return;
         Object.keys(o).forEach((k) => {
             const x = o[k];
             if (typeof x === 'string') {
-                if (/(cover_?file|cover_?path|artwork_?file|artwork_?path)/i.test(k) && /^\/tmp\/mediaramdisk/i.test(x)) found = x.trim();
+                if (/(cover_?file|cover_?path|artwork_?file|artwork_?path)/i.test(k) && isCarCover(x)) found = x.trim();
             } else if (x && typeof x === 'object') walk(x, depth + 1);
         });
     };
@@ -181,6 +191,7 @@ class MediaPlayer {
 
 module.exports = MediaPlayer;
 module.exports.IFACE = IFACE;
+module.exports.isCarCover = isCarCover;
 module.exports.coverPathOf = coverPathOf;
 module.exports.albumOf = albumOf;
 module.exports.normalize = normalize;

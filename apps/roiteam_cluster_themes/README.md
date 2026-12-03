@@ -8,7 +8,7 @@
 
 Working on it: [docs/cluster-themes.md](../../docs/cluster-themes.md).
 
-Redraws the whole instrument cluster in a theme of your choice. Open **Cluster Themes** from the apps menu on the center screen: its own page has the themes with pictures, the readouts, the badge, the map and Journey cards, warnings and settings. Online lyrics, weather, album art, news and the Galatasaray scoreboard use the Store's internet uplink; everything else works offline.
+Redraws the whole instrument cluster in a theme of your choice. Open **Cluster Themes** from the apps menu on the center screen: its own page has the themes with pictures, the readouts, the badge, the map and Journey cards, warnings and settings. Album art comes from the car's own `COVER_FILE` first; lyrics, weather, news, the online art fallback and the Galatasaray scoreboard use the Store's internet uplink, and everything else works offline.
 
 <p align="center"><img src="../../docs/images/cluster-gt3.gif" width="900" alt="GT3 race dash"></p>
 
@@ -60,7 +60,7 @@ The look of the M view in the newer M cars' Live Cockpit (M3, M4, M5), for any c
 
 - **Left:** speed along a white line with rounded corners, 0 to 200 mph (0 to 330 km/h). The band inside the line lights up from 0 to the needle.
 - **Middle:** the car's borderless navigation window at Dusk Drive's map position and size, with softly rounded corners and no frame, card or readouts inside: just BMW's map or the phone map from Maps on cluster. With the map off the middle stays black.
-- **Right:** revs along the mirrored white line, 0 to 8000 rpm, with yellow and red marks from your redline. Inside that panel is a rounded media window with the online album cover, song, artist, five synced lyric lines, progress, elapsed and remaining time. With nothing playing it shows *NO MEDIA* and the drive's average speed.
+- **Right:** revs along the mirrored white line, 0 to 8000 rpm, with yellow and red marks from your redline. Inside that panel is a rounded media window with the album cover, song, artist, five synced lyric lines, progress, elapsed and remaining time. With nothing playing it shows *NO MEDIA* and the drive's average speed.
 - **Mode:** the drive mode in the bottom bar, between the range and BMW's gear letter. M view leaves the gear number out.
 - **Panels:** dark grey panels inside both scales, and a red glow by the needle, as on BMW's own M view.
 - **Corners:** fuel on the far left and oil temperature on the far right, as small dials.
@@ -160,7 +160,7 @@ The M8-style cluster in the warm gold palette. Black cards, bowed rev blades and
 
 - **Left:** the fuel dial, with the speed on top, the gear and its shifter programme in the speed's old size below it, and the drive mode at the bottom. No readout slots.
 - **Middle:** the map window at Dusk Drive's position and size (`710,144,500,452`) with soft corners; the rev blades sit just outside it. With the map off it shows MAP OFF.
-- **Right:** the Dusk Drive media window: online album cover, title, artist, five synced lyric lines, progress, elapsed and remaining time. With nothing playing it shows *NO MEDIA* and the drive average.
+- **Right:** the Dusk Drive media window: album cover, title, artist, five synced lyric lines, progress, elapsed and remaining time. With nothing playing it shows *NO MEDIA* and the drive average.
 - **News:** the Dusk Drive news card below the media window: one headline at a time from technology, science and sport RSS feeds, with the category and source above three static lines or one shader ticker. **News language**, **Scroll news headlines** and **Show news (online)** in Settings control it.
 - **Bottom:** the clock, range and outside temperature, with BMW's own gear letter.
 
@@ -172,7 +172,7 @@ A sunny dog park, drawn edge to edge by the theme's own shader: a blue sky with 
 
 - **Map card:** the car's map slot is cut through both the card and the wallpaper, with the next turn in the header. The slot shows BMW's own map, or the phone map from Maps on cluster (Waze, Apple Maps or Google Maps via CarPlay / Android Auto). With the map off it shows MAP OFF.
 - **Speed card:** a large speed, the gear, the drive mode, average and range, with a gold rev bar along the bottom.
-- **Media card:** the album cover is looked up in this order: Deezer, iTunes, MusicBrainz/Cover Art Archive, then the car's own COVER_FILE (the phone's artwork, no internet needed), and drawn in the square at the top left; with no answer a vinyl placeholder stays. Beside it are the current synced lyric line and the next four (when **Show lyrics (online)** is on); the song and artist sit below, then the progress and elapsed/remaining time. When a song has no synced lyrics, its title and artist move into the lyric space beside the cover instead.
+- **Media card:** the album cover comes first from the car's own COVER_FILE (CarPlay's JPEG or Android Auto's PNG, no internet needed), then from Deezer, iTunes and MusicBrainz/Cover Art Archive, and is drawn in the square at the top left; with no answer a vinyl placeholder stays. Beside it are the current synced lyric line and the next four (when **Show lyrics (online)** is on); the song and artist sit below, then the progress and elapsed/remaining time. When a song has no synced lyrics, its title and artist move into the lyric space beside the cover instead.
 - **Bottom cards:** fuel and range, the Ankara weather, the 0-60 timer and all four tyre pressures.
 - **Bottom bar:** clock, range and outside temperature, in glass, with BMW's gear letter left uncovered.
 - **The dog:** a little dog stands on the top edge of the bottom cards while the car moves and walks along them, tail wagging, when you stop. Its animation is frozen while driving.
@@ -197,14 +197,14 @@ No oil, coolant, torque or power readouts.
 
 ### Nocturne
 
-A black, windowless music stage. The right half is the album cover, fetched online, blurred and stretched into a soft black gradient. The sharp 128×128 cover, song, artist and five synced lyric lines float over it. There are no cards, boxes or glass frames.
+A black, windowless music stage. The right half is the album cover, from the car first and online when the car has none, blurred and stretched into a soft black gradient. The sharp 128×128 cover, song, artist and five synced lyric lines float over it. There are no cards, boxes or glass frames.
 
 - **Left:** a huge speed with a silver speed arc and an inner amber rpm arc, the gear and drive mode, average, range and fuel with a thin bar.
 - **Middle:** a borderless map window at the car's map slot, with the next turn above it. No frame; the map sits in the black.
 - **Right:** the album cover. The blurred half fades into black on the left; the sharp cover, title, artist and lyrics sit on top. With no cover, a quiet vinyl placeholder remains.
 - **Bottom:** clock, progress and the elapsed/remaining track time.
 
-The cover is looked up in this order: [Deezer](https://www.deezer.com), the [iTunes Search API](https://performance-partners.apple.com/search-api), [MusicBrainz](https://musicbrainz.org) with the [Cover Art Archive](https://coverartarchive.org), then the car's own `COVER_FILE` (the phone's artwork on the head unit's RAM disk, no internet needed). The first answer is decoded on the car (the vendored jpeg-js decoder, or `png.js` for a PNG from the car), cropped square, resized to 128×128 and cached in the app's data folder. **Show album art (online)** in Settings turns it off. Deezer and iTunes get only the title and artist; MusicBrainz also gets the album. The car file stays on the car. MusicBrainz gets at most one request a second. With no answer the vinyl placeholder and the charcoal gradient stay.
+The cover comes first from the car's own `COVER_FILE` (CarPlay's JPEG or Android Auto's PNG, no internet needed). When the car has none, it is looked up in this order: [Deezer](https://www.deezer.com), the [iTunes Search API](https://performance-partners.apple.com/search-api), [MusicBrainz](https://musicbrainz.org) with the [Cover Art Archive](https://coverartarchive.org). A late car cover replaces an online one. The first answer is decoded on the car (the vendored jpeg-js decoder, or `png.js` for a PNG from the car), cropped square, resized to 128×128 and cached in the app's data folder. **Show album art (car first)** in Settings turns it off. Deezer and iTunes get only the title and artist; MusicBrainz also gets the album. The car file stays on the car. MusicBrainz gets at most one request a second. With no answer the vinyl placeholder and the charcoal gradient stay.
 
 No oil, coolant, torque or power readouts.
 
@@ -212,11 +212,11 @@ No oil, coolant, torque or power readouts.
 
 ### Dusk
 
-Horizon and Nocturne in one. The left speed arcs sit over the same weather and day/night sky as Horizon, fading into black before the map; the right half is Nocturne's online album cover, blurred across the stage, with the sharp cover, song, artist and five synced lyric lines. The car's map slot is borderless in the middle. The top right replaces the wordmark with a soft-cornered horizontal card: the two Galatasaray match crests facing each other, the score or "-" between them, and the Turkish date/time below. The right media block sits under it with a clear gap. There are no other cards, boxes or glass frames.
+Horizon and Nocturne in one. The left speed arcs sit over the same weather and day/night sky as Horizon, fading into black before the map; the right half is Nocturne's album cover, blurred across the stage, with the sharp cover, song, artist and five synced lyric lines. The car's map slot is borderless in the middle. The top right replaces the wordmark with a soft-cornered horizontal card: the two Galatasaray match crests facing each other, the score or "-" between them, and the Turkish date/time below. The right media block sits under it with a clear gap. There are no other cards, boxes or glass frames.
 
 - **Left:** a huge silver speed arc and an inner amber rpm arc over a dark glass disc and the live sky; the gear, drive mode, average, range, fuel and a small Ankara weather line sit below.
 - **Middle:** the car's borderless map slot at Nocturne's position, with no navigation header over it; with the map off it shows MAP OFF. The clock sits high above the map (y 40), with the date just below it.
-- **Right:** the online album cover, blurred across the black stage; the sharp 128×128 cover, title, artist and five synced lyric lines sit on top. With no cover, a quiet vinyl placeholder remains.
+- **Right:** the album cover, blurred across the black stage; the sharp 128×128 cover, title, artist and five synced lyric lines sit on top. With no cover, a quiet vinyl placeholder remains.
 - **Bottom:** progress, elapsed and remaining track time under the cover.
 - **Galatasaray:** the two team crests facing each other, with " - " before kick-off and the Turkish date/time below; the live score and match minute while it plays; the final score for one day after the whistle, then the next match. It comes from ESPN's public fixtures/scoreboard API (no key) through the same Store uplink as the lyrics and weather; crests are fetched once per team from ESPN's CDN (with its `cdn.espn.com` mirror when `a.espncdn.com` does not answer, and from the team id when the fixture has no crest link) and cached, with initials as the fallback. It refreshes once a minute while the scoreboard is shown.
 
@@ -249,9 +249,9 @@ The Dusk Drive and Aurum news cards use public RSS feeds for technology, science
 
 Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum show the song's synced lyrics in their media cards: the line playing now and the next four. If LRCLIB has no synced lyrics, the song title and artist take the lyric space and the lower title/artist line stays hidden. It asks [LRCLIB](https://lrclib.net) (free, no account and no key; only the song's title and artist are sent) through the Store's internet uplink, keeps the answer in the app's data folder, and tries again the next day when a song has no synced lyrics. **Show lyrics (online)** in Settings turns it off; without internet, or when LRCLIB has no synced lyrics, the song and artist stay in the lyric space. Plain (unsynced) lyrics are not shown.
 
-### Online album art
+### Album art
 
-Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum try four sources in order: [Deezer](https://www.deezer.com), the [iTunes Search API](https://performance-partners.apple.com/search-api), [MusicBrainz](https://musicbrainz.org) with the [Cover Art Archive](https://coverartarchive.org), and finally the car's own `COVER_FILE`, the picture the phone sent with the track (BMW's MediaPlayer names it; no internet needed). The first picture found is downloaded through the Store's internet uplink when needed, decoded on the car (the vendored jpeg-js decoder, or `png.js` for a PNG from the car), cropped square, resized to 128×128 and cached as raw RGBA in the app's data folder. The same pixels are used sharp in the cover square and blurred across the right half in Nocturne, Dusk and Dusk Drive. **Show album art (online)** in Settings turns it off; Deezer and iTunes get only the song title and artist; MusicBrainz also gets the album, at most one request a second. If every source fails, the theme keeps its vinyl placeholder and charcoal backdrop. The cover is never bundled with the app.
+Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum try the car's own `COVER_FILE` first: the picture the phone sent with the track, named by BMW's MediaPlayer. CarPlay writes a JPEG on its RAM disk and Android Auto writes a PNG in the projected-mode cache; both need no internet. When the car has none, the app tries [Deezer](https://www.deezer.com), the [iTunes Search API](https://performance-partners.apple.com/search-api), then [MusicBrainz](https://musicbrainz.org) with the [Cover Art Archive](https://coverartarchive.org). A car cover that appears after an online one replaces it. The first picture found is downloaded through the Store's internet uplink when needed, decoded on the car (the vendored jpeg-js decoder, or `png.js` for a PNG from the car), cropped square, resized to 128×128 and cached as raw RGBA in the app's data folder. The same pixels are used sharp in the cover square and blurred across the right half in Nocturne, Dusk and Dusk Drive. **Show album art (car first)** in Settings turns it off; Deezer and iTunes get only the song title and artist; MusicBrainz also gets the album, at most one request a second. If every source fails, the theme keeps its vinyl placeholder and charcoal backdrop. The cover is never bundled with the app.
 
 ### Cache
 
@@ -279,7 +279,7 @@ More themes are on the way.
 - **News language:** English (BBC News) or Türkçe (Webtekno and TRT Haber). English by default.
 - **Scroll news headlines:** switches both news cards from three static lines to one smooth shader ticker at 55 px/s with soft edges. Off by default; needs **Show news (online)** on.
 - **Show lyrics (online):** Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum media cards show the current synced lyric line and the next four from LRCLIB. On by default; only the song title and artist are sent, and the answer is cached. Needs the head unit's internet through the Store's uplink; plain (unsynced) lyrics are not shown. Saved lyrics are pruned to 40 songs.
-- **Show album art (online):** Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum fetch the album cover from Deezer, iTunes, MusicBrainz/Cover Art Archive, then the car's own COVER_FILE, and cache it. On by default; Deezer and iTunes get only the song title and artist; MusicBrainz also gets the album. The first three need the head unit's internet through the Store's uplink; without it the car's COVER_FILE is still tried, then the vinyl placeholder stays. Saved covers are pruned to 60 files / 8 MB.
+- **Show album art (car first):** Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum take the album cover from the car's own COVER_FILE first, then from Deezer, iTunes and MusicBrainz/Cover Art Archive, and cache it. On by default; Deezer and iTunes get only the song title and artist; MusicBrainz also gets the album. The car's file works offline; the three online sources need the head unit's internet through the Store's uplink, and without it the car's COVER_FILE is still used, then the vinyl placeholder stays. Saved covers are pruned to 60 files / 8 MB.
 - **Badge:** the model name, like "BMW X3 M40i", as text in the theme's font (GT3 top left, Sport, M and Minimal top centre, where BMW puts its own). Off by default.
 - **Warnings:** oil, coolant and boost limits. A readout over its limit flashes red (oil 130°C and coolant 115°C by default, boost off).
 - **Test the shift lights:** runs the rpm up to the shift point for about 4 seconds while the car stands.

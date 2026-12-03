@@ -3,7 +3,7 @@
   "name": "M view",
   "theme": "mdash",
   "mapLive": true,
-  "_about": "After the Live Cockpit M view (M3 G80 / M5 F90 in Sport; issue #15). The middle is the car's borderless navigation window at Dusk Drive's position and size (710,144,500,452), with softly rounded corners and no frame, card or readouts inside; with the map off the middle stays black. The left scale is speed; the outer right scale is rpm. The right inner panel is a rounded media window: the online album cover, title and artist, five synced lyric lines, and the track progress and times; with NO MEDIA and the drive average while nothing plays. Full screen: clock, drive mode, range and outside temperature along the bottom, BMW's gear letter left uncovered. Widget reference: shared/hud.js header.",
+  "_about": "After the Live Cockpit M view (M3 G80 / M5 F90 in Sport; issue #15). The middle is the car's borderless navigation window at Dusk Drive's position and size (710,144,500,452), with softly rounded corners and no frame, card or readouts inside; with the map off the middle stays black. The left scale is speed; the outer right scale is rpm. The right inner panel is a rounded media window: the album cover, title and artist, five synced lyric lines, and the track progress and times; with NO MEDIA and the drive average while nothing plays. Full screen: clock, drive mode, range and outside temperature along the bottom, BMW's gear letter left uncovered. Widget reference: shared/hud.js header.",
   "widgets": [
     {
       "id": "mview",

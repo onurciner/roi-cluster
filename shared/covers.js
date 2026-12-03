@@ -1,21 +1,21 @@
 'use strict';
 /**
- * covers.js - album art for the Paw, Horizon and Nocturne media cards.
+ * covers.js - album art for the media cards (Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum).
  *
- * The sources are tried in this order:
- *   1. Deezer (free, no key)
- *   2. the iTunes Search API (free, no key)
- *   3. MusicBrainz + the Cover Art Archive (free; at most one request a second)
- *   4. the car's own COVER_FILE, the picture the phone sent with the track (no internet needed)
+ * The car's own cover is tried first, because it is exactly what the phone shows and needs no internet:
+ *   1. the car's COVER_FILE, the picture the phone sent with the track
+ *   2. Deezer (free, no key)
+ *   3. the iTunes Search API (free, no key)
+ *   4. MusicBrainz + the Cover Art Archive (free; at most one request a second)
  *
- * The first picture found is downloaded, decoded with the vendored jpeg-js decoder (or png.js for a PNG from the
- * car), cropped square and resized to 128x128 RGBA. It is cached in <data>/covers/<sha1>.rgba, so a song played
+ * The first picture found is decoded with the vendored jpeg-js decoder (or png.js for a PNG from the car),
+ * cropped square and resized to 128x128 RGBA. It is cached in <data>/covers/<sha1>.rgba, so a song played
  * again is never fetched again. Only the title, artist and album are sent to the search services.
  *
- * The car names its cover in BMW's MediaPlayer currentItemMetadata (COVER_FILE, e.g.
- * /tmp/mediaramdisk_hu/covers/cover_MGU_MediaEngineWifi_7.jpg). media_player.js reads it; when no online service
- * has an answer covers.js reads that file. If the metadata has no usable name, the newest fresh picture in the
- * same covers folder is tried on a track change.
+ * The car names its cover in BMW's MediaPlayer currentItemMetadata (COVER_FILE): CarPlay's JPEG on
+ * /tmp/mediaramdisk... or Android Auto's PNG in /var/cache/projectedmodes. media_player.js reads it; covers.js
+ * reads that file first. If it appears after an online cover, it replaces it. If the metadata has no usable
+ * name, the newest fresh picture in the same covers folder is tried on a track change.
  *
  * A missing result is not an error: the HUD keeps its vinyl placeholder.
  *
@@ -27,6 +27,7 @@ const crypto = require('crypto');
 const jpeg = require('./jpeg');
 const png = require('./png');
 const Net = require('./net');
+const { isCarCover } = require('./media_player');
 
 const OUT = 128;
 const TIMEOUT_MS = 12000;
@@ -37,11 +38,12 @@ const CACHE_MAX_FILES = 60;                 // ~3.8 MB of 128x128 RGBA, the olde
 const CACHE_MAX_BYTES = 8 * 1024 * 1024;
 const CACHE_MAX_AGE = 60 * 24 * 60 * 60 * 1000;
 const MB_GAP_MS = 1100;                     // MusicBrainz asks for at most one request a second
-const CAR_RETRIES = 3;                      // a file that is still being written
+const CAR_RETRIES = 4;                      // a file that is still being written (1.2 s before the online sources)
 const CAR_RETRY_MS = 300;
 const CAR_STALE_MS = 1500;                  // a reused name older than the track change is last song's picture
+const CAR_TICK_MS = 1000;                   // while the song plays, look again for a late car cover this often
 const USER_AGENT = 'ClusterThemes/0.66.4 (https://github.com/onurciner/roi-cluster)';
-const SOURCES = ['Deezer', 'iTunes', 'MusicBrainz/Cover Art Archive', 'COVER_FILE'];
+const SOURCES = ['COVER_FILE', 'Deezer', 'iTunes', 'MusicBrainz/Cover Art Archive'];
 
 function clean(v, max) {
     return String(v === undefined || v === null ? '' : v)
@@ -68,12 +70,12 @@ function sameWay(a, b) {
     return a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0;
 }
 
-/** The car's own cover file, and only under its RAM disk: /tmp/mediaramdisk.../\*.jpg or .png. */
+/** The car's own cover file: CarPlay's RAM disk or Android Auto's projected-mode cache. */
 function carPath(v) {
     const s = clean(v, 300);
-    if (!/^\/tmp\/mediaramdisk[^/]*(\/[^/]*)*\.(jpe?g|png)$/i.test(s)) return '';
+    if (!s) return '';
     const abs = path.resolve(s);
-    return abs.indexOf('/tmp/mediaramdisk') === 0 ? abs : '';
+    return isCarCover(abs) ? abs : '';
 }
 
 /** Decode a JPEG or PNG, crop the centre square and resize it to OUT x OUT RGBA. */
@@ -127,6 +129,7 @@ class Covers {
         this.coverFile = '';
         this.key = '';
         this.state = 'idle';          // idle | loading | ready | none | error
+        this.source = '';             // COVER_FILE or the online source that made the buffer
         this.buffer = null;           // 128 x 128 RGBA
         this.started = false;
         this.wanted = false;
@@ -136,6 +139,11 @@ class Covers {
         this.trackAt = 0;             // when this song became current (for a fresh car cover file)
         this.trackSeq = 0;
         this.carSince = 0;
+        this.carFile = '';            // the car file actually read (metadata path or a scan)
+        this.carMtime = 0;
+        this.carSeen = false;         // the car has named a cover in this run
+        this.carCheckAt = 0;
+        this.carBusy = false;
         this.mbAt = 0;                // when the last MusicBrainz/Cover Art Archive request started
         this.mbTimer = null;
         this.carTimer = null;
@@ -143,20 +151,20 @@ class Covers {
 
     start() { this.started = true; this._prune(); this._fetchIfNeeded(); }
     stop() { this.started = false; this._abort(); }
-    rgba() { return this.state === 'ready' ? this.buffer : null; }
+    rgba() { this._carTick(); return this.state === 'ready' ? this.buffer : null; }
 
     /** The "coverArt" setting. */
     want(on) {
         on = on === true;
         if (on === this.wanted) return;
         this.wanted = on;
-        if (!on) { this._abort(); this.state = 'idle'; this.buffer = null; this.onChange(); return; }
+        if (!on) { this._abort(); this.state = 'idle'; this.source = ''; this.buffer = null; this.onChange(); return; }
         this._fetchIfNeeded();
     }
 
     /**
      * A new track (album and car cover file optional). Same title and artist keep the cover already on screen.
-     * A late COVER_FILE path starts the lookup again when the online sources had no answer.
+     * A late COVER_FILE replaces an online cover; a changed file under a reused name is read again.
      */
     track(title, artist, album, coverFile) {
         title = clean(title, 120); artist = clean(artist, 120);
@@ -165,14 +173,24 @@ class Covers {
         coverFile = carPath(coverFile);
         const key = crypto.createHash('sha1').update((title + '|' + artist).toLowerCase()).digest('hex');
         const same = key === this.key;
-        if (same && this.state === 'ready') { this.coverFile = coverFile; this.album = album || this.album; return; }
+        if (coverFile) this.carSeen = true;
+        if (same && this.state === 'ready') {
+            this.album = album || this.album;
+            if (coverFile && coverFile !== this.coverFile) this.carFile = '';
+            this.coverFile = coverFile || this.coverFile;
+            if (this.coverFile) this._carTick(true);
+            return;
+        }
         if (same && this.state === 'loading') {
+            if (coverFile && coverFile !== this.coverFile) this.carFile = '';
             if (coverFile) this.coverFile = coverFile;
             this.album = album || this.album;
+            if (this.coverFile) this._carTick(true);
             return;
         }
         if (same && coverFile === this.coverFile && this.state !== 'error' && this.state !== 'idle') {
             this.album = album || this.album;
+            if (this.coverFile) this._carTick(true);
             return;
         }
         this._abort();
@@ -180,13 +198,15 @@ class Covers {
             this.trackAt = Date.now();
             this.trackSeq++;
             this.carSince = this.trackSeq > 1 ? this.trackAt : 0;
+            this.carFile = ''; this.carMtime = 0; this.carCheckAt = 0;
         }
         this.title = title; this.artist = artist; this.album = album; this.coverFile = coverFile; this.key = key;
-        this.buffer = null; this.warned = false;
+        this.buffer = null; this.warned = false; this.source = '';
         const cached = this._readCache(key);
         if (cached) {
-            this.buffer = cached; this.state = 'ready';
+            this.buffer = cached; this.state = 'ready'; this.source = 'cache';
             this.log.info('covers: ' + JSON.stringify(title) + ' from the cache');
+            if (this.coverFile) this._carTick(true);
             this.onChange();
             return;
         }
@@ -198,7 +218,8 @@ class Covers {
     clear() {
         this._abort();
         this.title = ''; this.artist = ''; this.album = ''; this.coverFile = ''; this.key = '';
-        this.state = 'idle'; this.buffer = null;
+        this.state = 'idle'; this.source = ''; this.buffer = null;
+        this.carFile = ''; this.carMtime = 0; this.carCheckAt = 0;
         this.onChange();
     }
 
@@ -289,6 +310,8 @@ class Covers {
         const finish = (err, buf, source, detail) => {
             this.fetching = false; this.req = null;
             if (key !== this.key || !this.wanted) return;
+            // the car's own cover won while the online sources were still trying: it stays
+            if (source !== 'COVER_FILE' && this.state === 'ready' && this.source === 'COVER_FILE') return;
             if (err) {
                 this.state = 'error';
                 if (!this.warned) {
@@ -305,7 +328,7 @@ class Covers {
                 this.onChange();
                 return;
             }
-            this.buffer = buf; this.state = 'ready';
+            this.buffer = buf; this.state = 'ready'; this.source = source;
             this._writeCache(buf);
             this.log.info('covers: ' + JSON.stringify(title) + ' - ' + JSON.stringify(artist) + ' from ' + source + (detail ? ' (' + detail + ')' : ''));
             this.onChange();
@@ -462,9 +485,12 @@ class Covers {
             if (this.carTimer.unref) this.carTimer.unref();
         };
         const read = (file) => {
-            this._readCarImage(file, (err, buf) => {
+            this._readCarImage(file, (err, buf, mtime) => {
                 if (key !== this.key || !this.wanted) return;
-                if (!err && buf) return cb(null, buf, file);
+                if (!err && buf) {
+                    this.carFile = file; this.carMtime = mtime; this.carSeen = true;
+                    return cb(null, buf, file);
+                }
                 if (explicit && file === explicit) return retry();
                 cb(err || null, null);
             });
@@ -472,7 +498,11 @@ class Covers {
         const start = () => {
             if (key !== this.key || !this.wanted) return;
             if (!explicit) {
-                return this._carScan((file) => { if (file) read(file); else cb(null, null); });
+                return this._carScan((file) => {
+                    if (file) { this.carFile = file; read(file); }
+                    else if (this.carSeen && attempt < CAR_RETRIES) retry();
+                    else cb(null, null);
+                });
             }
             this._carUsable(explicit, (ok) => {
                 if (key !== this.key || !this.wanted) return;
@@ -483,10 +513,53 @@ class Covers {
         start();
     }
 
+    /**
+     * Look again for the car's own file while the song plays: a late file replaces an online cover, and a
+     * reused name rewritten by the car is read again. Cheap (one stat a second) and quiet while absent.
+     */
+    _carTick(force) {
+        if (!this.started || !this.wanted || this.carBusy) return;
+        const now = Date.now();
+        if (!force && now - this.carCheckAt < CAR_TICK_MS) return;
+        const file = this.carFile || carPath(this.coverFile);
+        if (!file) {
+            if (!this.carSeen) return;
+            this.carCheckAt = now;
+            this._carScan((found) => {
+                if (!found || !this.started || !this.wanted) return;
+                this.carFile = found;
+                this._carTick(true);
+            });
+            return;
+        }
+        this.carCheckAt = now;
+        const key = this.key;
+        this._carUsable(file, (ok) => {
+            if (!ok || key !== this.key || !this.wanted) return;
+            fs.stat(file, (err, st) => {
+                if (err || !st.isFile() || !st.size || st.size > MAX_CAR_IMAGE) return;
+                if (this.source === 'COVER_FILE' && this.carFile === file && st.mtime.getTime() <= this.carMtime + 200) return;
+                this.carBusy = true;
+                this._readCarImage(file, (e, buf, mtime) => {
+                    this.carBusy = false;
+                    if (e || !buf || key !== this.key || !this.wanted) return;
+                    if (this.state === 'ready' && this.source === 'COVER_FILE' && this.carFile === file && mtime <= this.carMtime + 200) return;
+                    this.buffer = buf; this.state = 'ready'; this.source = 'COVER_FILE';
+                    this.carFile = file; this.carMtime = mtime; this.carSeen = true;
+                    this._writeCache(buf);
+                    this.log.info('covers: ' + JSON.stringify(this.title) + ' - ' + JSON.stringify(this.artist) + ' from COVER_FILE (' + file + ')');
+                    this.onChange();
+                });
+            });
+        });
+    }
+
     /** Is this cover file from this track (not the previous song's picture under a reused name)? */
     _carUsable(file, cb) {
         fs.stat(file, (err, st) => {
             if (err || !st.isFile() || !st.size) return cb(false);
+            // Android Auto names the current drawing; the file can be older than the app's first sight of the song
+            if (file.indexOf('/var/cache/projectedmodes/') === 0) return cb(true);
             const since = this.carSince ? this.carSince - CAR_STALE_MS : 0;
             cb(!since || st.mtime.getTime() >= since);
         });
@@ -497,7 +570,7 @@ class Covers {
         if (!this.carSince) return cb(null);
         const dirs = [];
         if (this.coverFile) dirs.push(path.dirname(this.coverFile));
-        ['/tmp/mediaramdisk_hu/covers', '/tmp/mediaramdisk/covers'].forEach((d) => { if (dirs.indexOf(d) < 0) dirs.push(d); });
+        ['/tmp/mediaramdisk_hu/covers', '/tmp/mediaramdisk/covers', '/var/cache/projectedmodes'].forEach((d) => { if (dirs.indexOf(d) < 0) dirs.push(d); });
         const since = this.carSince - CAR_STALE_MS;
         let best = null;
         dirs.forEach((d) => {
@@ -523,7 +596,7 @@ class Covers {
             if (!st.isFile() || !st.size || st.size > MAX_CAR_IMAGE) return cb(new Error('bad car cover file'));
             fs.readFile(file, (e, buf) => {
                 if (e) return cb(e);
-                try { cb(null, squareRGBA(buf)); } catch (e2) { cb(e2); }
+                try { cb(null, squareRGBA(buf), st.mtime.getTime()); } catch (e2) { cb(e2); }
             });
         });
     }

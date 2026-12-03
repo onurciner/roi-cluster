@@ -41,8 +41,8 @@ only reads from the car.
   media window with the news card below it.
 - **Now playing.** Sport, M view, Vector, Cockpit, Aurum, Paw, Horizon, Nocturne, Dusk and Dusk Drive show the car's own media:
   title, artist, elapsed and remaining time; Sport, Vector and Cockpit also draw a record and progress line.
-  Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum look for the album cover in this order: Deezer, iTunes, MusicBrainz/Cover Art Archive,
-  then the car's own COVER_FILE (the phone's artwork, no internet needed); they decode and cache it, and can show
+  Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum look for the album cover in this order: the car's own COVER_FILE
+  (CarPlay's JPEG or Android Auto's PNG, no internet needed), then Deezer, iTunes and MusicBrainz/Cover Art Archive; they decode and cache it, and can show
   synced lyrics from LRCLIB (only the title and artist are sent): the current line and the next four beside the cover.
   Nocturne, Dusk and Dusk Drive also blur the cover across half the stage.
 - **Ankara weather.** Paw, Horizon, Dusk and Dusk Drive use Open-Meteo's current Ankara weather
@@ -57,9 +57,9 @@ only reads from the car.
 - **Synced lyrics in Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum.** [LRCLIB](https://lrclib.net) (free, no key) returns the song's timed lines; only the
   title and artist are sent through the Store's internet uplink. The current line and the next four show beside the album
   cover, cached for the next time; when a song has no synced lyrics, its title and artist take that place instead.
-- **Album art in Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum.** The cover comes in this order: a Deezer search, the iTunes Search API,
-  MusicBrainz/Cover Art Archive, then the car's own COVER_FILE (the phone's artwork, no internet needed). The first
-  answer is decoded on the car, cached as 128×128 RGBA and used sharp (and blurred in Nocturne, Dusk and Dusk Drive). Deezer and
+- **Album art in Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum.** The cover comes in this order: the car's own COVER_FILE
+  (the phone's artwork, no internet needed), then a Deezer search, the iTunes Search API and MusicBrainz/Cover Art Archive. A car cover
+  that arrives late replaces an online one. The first answer is decoded on the car, cached as 128×128 RGBA and used sharp (and blurred in Nocturne, Dusk and Dusk Drive). Deezer and
   iTunes get only the title and artist; MusicBrainz also gets the album, at most one request a second.
 - **A small media cache.** Saved covers stop at 60 files / 8 MB, lyrics at 40 songs, and older ones are pruned.
   The Map tab shows the size and has a **Clear cache** button; the current song stays on screen.
@@ -150,7 +150,7 @@ only reads from the car.
 - **Navigation:** GT3, M view, Aurum, Paw, Horizon, Nocturne, Dusk and Dusk Drive open the car's map slot (BMW's map or the phone map from Maps on cluster); the other themes show a Journey card with average speed, range, outside temperature, the 0-60 best, fuel and the weather.
 - **Media:** now playing from the head unit, with title, artist and track progress in Vector,
   Cockpit and Aurum. Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum draw the album cover
-  (Deezer, iTunes, MusicBrainz, then the car's own COVER_FILE) and can show synced lyrics from LRCLIB in the same
+  (the car's own COVER_FILE first, then Deezer, iTunes and MusicBrainz) and can show synced lyrics from LRCLIB in the same
   card; Nocturne, Dusk and Dusk Drive also fill half the screen with a blurred copy.
 - **Engine and drive:** rpm, speed, gear and shifter programme, drive mode, boost, intake air,
   torque and power, oil and coolant, fuel and range.

@@ -5,7 +5,7 @@
   "mapSlot": true,
   "mapLive": true,
   "packWaste": 5,
-  "_about": "Nocturne: a black, windowless stage. The right half is the online album cover, blurred and stretched into a soft black gradient; the sharp 128x128 cover, title, artist and five synced lyric lines float over it. The left side is a silver speed arc with the speed, gear, drive mode, average and range; the centre is a borderless map window at the car's map slot with turn-by-turn information above it, and the clock below. The cover comes from covers.js (Deezer, iTunes, MusicBrainz/Cover Art Archive, then the car's own COVER_FILE, decoded on the car and cached); with no answer the cover square shows a quiet vinyl placeholder and the right half a deep charcoal gradient. No boxes, no glass windows, no oil, coolant, torque or power readouts.",
+  "_about": "Nocturne: a black, windowless stage. The right half is the album cover, blurred and stretched into a soft black gradient; the sharp 128x128 cover, title, artist and five synced lyric lines float over it. The left side is a silver speed arc with the speed, gear, drive mode, average and range; the centre is a borderless map window at the car's map slot with turn-by-turn information above it, and the clock below. The cover comes from covers.js (the car's own COVER_FILE first, then Deezer, iTunes and MusicBrainz/Cover Art Archive; decoded on the car and cached); with no answer the cover square shows a quiet vinyl placeholder and the right half a deep charcoal gradient. No boxes, no glass windows, no oil, coolant, torque or power readouts.",
   "widgets": [
     {
       "id": "bg",

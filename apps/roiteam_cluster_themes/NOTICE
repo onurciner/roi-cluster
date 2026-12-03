@@ -53,13 +53,14 @@ Besides its own code, the app ships with:
 8. The Ankara weather line (weather.js, the weather icons in icons.js): data by Open-Meteo
    (https://open-meteo.com), CC BY 4.0. No Open-Meteo code is included; the app only calls its JSON API.
 
-9. The album art (covers.js): the Deezer API (https://developers.deezer.com/api), the iTunes Search
-    API (https://performance-partners.apple.com/search-api), and MusicBrainz (https://musicbrainz.org)
-    with the Cover Art Archive (https://coverartarchive.org), with the jpeg-js 0.4.4 decoder in
+9. The album art (covers.js): the car's own COVER_FILE (the phone's artwork on the head unit) is read
+    first, locally. When the car has no picture, the app calls the Deezer API
+    (https://developers.deezer.com/api), the iTunes Search API
+    (https://performance-partners.apple.com/search-api), and MusicBrainz (https://musicbrainz.org)
+    with the Cover Art Archive (https://coverartarchive.org). The jpeg-js 0.4.4 decoder in
     shared/jpeg.js, Apache License 2.0, Copyright 2011 notmasteryet
     (https://github.com/jpeg-js/jpeg-js). shared/png.js is a small decoder written for this project.
-    The decoders are included; the APIs are only called at runtime. When none has a picture, the car's
-    own COVER_FILE (the phone's artwork on the head unit) is read locally. Fetched covers are cached on
+    The decoders are included; the APIs are only called at runtime. Fetched covers are cached on
     the car and are not redistributed with this app.
 
 10. The Store uplink helper (shared/uplink.js): from arefahmad/idrive7-apps kit/runtime/uplink.js,
