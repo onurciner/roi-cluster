@@ -1422,7 +1422,7 @@ class HudApp {
     _garlandHoliday(name, shown) {
         if (['grid', 'wincal', 'mapcal'].indexOf(name) >= 0 || shown.some((w) => ['grid', 'gridlabels', 'swatch', 'swatchimg'].indexOf(w.type) >= 0)) return null;
         const base = this.layoutTheme && THEMES[this.layoutTheme];
-        if (base && base.holidays) return null;
+        if (base && (base.holidays || base.overlay)) return null;
         return this.holidayAt || null;
     }
 
@@ -2088,7 +2088,8 @@ class HudApp {
         // the demo show's DEMO tag (demo_script.js), at a free spot that costs the fewest layers and pixels. It is in every
         // layout (drawn empty until the show plays), so pressing Play changes one small image and rebuilds nothing;
         // the calibration layouts only get it while the show plays (there it would cost a layer)
-        if (this.demo && (this.demo.playing() || !CAL_LAYOUTS[name])) {
+        const baseTheme = this.layoutTheme && THEMES[this.layoutTheme];
+        if (this.demo && !(baseTheme && baseTheme.overlay) && (this.demo.playing() || !CAL_LAYOUTS[name])) {
             const tag = DemoShow.tagWidget(this.target, shown, (l) => { const p = this._plan(l, Math.floor(area / SHEET_AREA_FRAC), waste); return { over: over(p), layers: p.length, px: p.reduce((a, e) => a + (e.kind === 'sheet' ? e.w * e.h : 0), 0) }; });
             if (tag) shown.push(tag);
         }

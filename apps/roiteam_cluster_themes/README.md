@@ -2,7 +2,7 @@
 
 <img src="icon.png" width="72" align="left" alt="Cluster Themes icon">
 
-> **Cluster Themes is [bimmer-lab](https://github.com/bimmer-lab/apps)'s app, and all credit for it goes to bimmer-lab**: the themes, the centre-screen page, the drawing engine (`shared/`), the bench and the tools are their work, with the projects they build on listed in [NOTICE](NOTICE). Everything from [Themes](#themes) on is bimmer-lab's own text, except the Atlas, Volt, Twin, Cockpit, Aurum, Horizon, Nocturne, Dusk, Dusk Drive and Paw sections and Vector's directions paragraph; the issue numbers in it are their repository's.
+> **Cluster Themes is [bimmer-lab](https://github.com/bimmer-lab/apps)'s app, and all credit for it goes to bimmer-lab**: the themes, the centre-screen page, the drawing engine (`shared/`), the bench and the tools are their work, with the projects they build on listed in [NOTICE](NOTICE). Everything from [Themes](#themes) on is bimmer-lab's own text, except the Atlas, Volt, Twin, Cockpit, Media, Aurum, Horizon, Nocturne, Dusk, Dusk Drive and Paw sections and Vector's directions paragraph; the issue numbers in it are their repository's.
 >
 > iDrive 7 only. Install **cluster-render** 0.5.1 or newer first (Store source `robertnisipeanu/idrive-apps`).
 
@@ -154,6 +154,19 @@ A calmer, iDrive 7-style Live Cockpit: three cool-blue cards under one black scr
 
 <p align="center"><img src="../../docs/images/cluster-cockpit.png" width="900" alt="Cockpit theme"></p>
 
+### Media
+
+A partial overlay, not a full cluster: it draws only the now-playing panel over the right-hand media area. BMW's speed, map, gauges and bottom strip stay visible around it.
+
+- **Panel:** a black rounded card with a thin cool-blue rim, sized to the right-hand media area.
+- **Cover:** the car's own album art (CarPlay's JPEG or Android Auto's PNG, then the online fallback), with the vinyl placeholder while there is none.
+- **Text:** NOW PLAYING, then the title and artist, with *NO MEDIA / PLAY SOMETHING* while nothing plays.
+- **Progress:** a thin blue line with elapsed and remaining time.
+
+No holiday lights or DEMO tag are added to this layout, so nothing spills outside the panel.
+
+<p align="center"><img src="../../docs/images/cluster-media.png" width="900" alt="Media overlay theme"></p>
+
 ### Aurum
 
 The M8-style cluster in the warm gold palette. Black cards, bowed rev blades and the M stripes frame the Dusk Drive map in the middle. The speed, gear and drive mode move into the left card; the fuel dial stays there. The right setup rows and oil dial give way to the Dusk Drive media window, with the news card below it.
@@ -251,7 +264,7 @@ Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum show the song's synce
 
 ### Album art
 
-Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum try the car's own `COVER_FILE` first: the picture the phone sent with the track, named by BMW's MediaPlayer. CarPlay writes a JPEG on its RAM disk and Android Auto writes a PNG in the projected-mode cache; both need no internet. When the car has none, the app tries [Deezer](https://www.deezer.com), the [iTunes Search API](https://performance-partners.apple.com/search-api), then [MusicBrainz](https://musicbrainz.org) with the [Cover Art Archive](https://coverartarchive.org). A car cover that appears after an online one replaces it. The first picture found is downloaded through the Store's internet uplink when needed, decoded on the car (the vendored jpeg-js decoder, or `png.js` for a PNG from the car), cropped square, resized to 128×128 and cached as raw RGBA in the app's data folder. The same pixels are used sharp in the cover square and blurred across the right half in Nocturne, Dusk and Dusk Drive. **Show album art (car first)** in Settings turns it off; Deezer and iTunes get only the song title and artist; MusicBrainz also gets the album, at most one request a second. If every source fails, the theme keeps its vinyl placeholder and charcoal backdrop. The cover is never bundled with the app.
+Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view, Media and Aurum try the car's own `COVER_FILE` first: the picture the phone sent with the track, named by BMW's MediaPlayer. CarPlay writes a JPEG on its RAM disk and Android Auto writes a PNG in the projected-mode cache; both need no internet. When the car has none, the app tries [Deezer](https://www.deezer.com), the [iTunes Search API](https://performance-partners.apple.com/search-api), then [MusicBrainz](https://musicbrainz.org) with the [Cover Art Archive](https://coverartarchive.org). A car cover that appears after an online one replaces it. The first picture found is downloaded through the Store's internet uplink when needed, decoded on the car (the vendored jpeg-js decoder, or `png.js` for a PNG from the car), cropped square, resized to 128×128 and cached as raw RGBA in the app's data folder. The same pixels are used sharp in the cover square and blurred across the right half in Nocturne, Dusk and Dusk Drive. **Show album art (car first)** in Settings turns it off; Deezer and iTunes get only the song title and artist; MusicBrainz also gets the album, at most one request a second. If every source fails, the theme keeps its vinyl placeholder and charcoal backdrop. The cover is never bundled with the app.
 
 ### Cache
 
@@ -279,7 +292,7 @@ More themes are on the way.
 - **News language:** English (BBC News) or Türkçe (Webtekno and TRT Haber). English by default.
 - **Scroll news headlines:** switches both news cards from three static lines to one smooth shader ticker at 55 px/s with soft edges. Off by default; needs **Show news (online)** on.
 - **Show lyrics (online):** Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum media cards show the current synced lyric line and the next four from LRCLIB. On by default; only the song title and artist are sent, and the answer is cached. Needs the head unit's internet through the Store's uplink; plain (unsynced) lyrics are not shown. Saved lyrics are pruned to 40 songs.
-- **Show album art (car first):** Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum take the album cover from the car's own COVER_FILE first, then from Deezer, iTunes and MusicBrainz/Cover Art Archive, and cache it. On by default; Deezer and iTunes get only the song title and artist; MusicBrainz also gets the album. The car's file works offline; the three online sources need the head unit's internet through the Store's uplink, and without it the car's COVER_FILE is still used, then the vinyl placeholder stays. Saved covers are pruned to 60 files / 8 MB.
+- **Show album art (car first):** Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view, Media and Aurum take the album cover from the car's own COVER_FILE first, then from Deezer, iTunes and MusicBrainz/Cover Art Archive, and cache it. On by default; Deezer and iTunes get only the song title and artist; MusicBrainz also gets the album. The car's file works offline; the three online sources need the head unit's internet through the Store's uplink, and without it the car's COVER_FILE is still used, then the vinyl placeholder stays. Saved covers are pruned to 60 files / 8 MB.
 - **Badge:** the model name, like "BMW X3 M40i", as text in the theme's font (GT3 top left, Sport, M and Minimal top centre, where BMW puts its own). Off by default.
 - **Warnings:** oil, coolant and boost limits. A readout over its limit flashes red (oil 130°C and coolant 115°C by default, boost off).
 - **Test the shift lights:** runs the rpm up to the shift point for about 4 seconds while the car stands.

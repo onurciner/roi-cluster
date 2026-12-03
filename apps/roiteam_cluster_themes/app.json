@@ -1,7 +1,7 @@
 {
   "id": "roiteam_cluster_themes",
   "title": "Cluster Themes",
-  "description": "Redraws the instrument cluster: GT3 race dash, M-style, M view, Vector (with a music panel and next-turn directions), Sport, Minimal, Track, Drag, Rally, Retro 80s, Cruise, Dyno (BMW-coloured readout tiles), Ribbon (with holiday editions), Atlas (trip panel beside the speed), Volt (electric arcs), Twin (two round dials), Cockpit (iDrive 7-style Journey card, speed and media), Aurum (the M8-style cluster in warm gold, with the Dusk Drive map in the middle, fuel/speed/gear on the left, and the Dusk Drive cover-and-lyrics media window with the news card below it on the right), Horizon (a weather-driven sky with a circular speed halo, the car's map slot, album cover, synced lyrics and a glass flight deck) or Nocturne (a black, windowless stage: blurred album art on the right, a sharp cover with lyrics, speed arcs on the left and the map in the middle) or Dusk (a weather-and-time sky behind the left speed arcs, fading into a black stage on the right with Nocturne's cover, lyrics and the Galatasaray scoreboard, and the map in the middle) or Dusk Drive (the same stage with a simpler left side: a 2x2 grid of glass cards for gear, speed, fuel and drive mode, a rotating English/Turkish technology/science/sport news card, and the weather line under the map level with the track progress bar) or Paw (a sunny dog park with the car's map slot, album cover and synced lyrics, trees, a sandy path and a tennis ball behind frosted glass cards, with a little dog on the cards), with shift lights, boost, temps, tyres, a G-meter, a 0-60 timer, Journey cards where a map used to be and an optional Ankara weather line",
+  "description": "Redraws the instrument cluster: GT3 race dash, M-style, M view, Vector (with a music panel and next-turn directions), Sport, Minimal, Track, Drag, Rally, Retro 80s, Cruise, Dyno (BMW-coloured readout tiles), Ribbon (with holiday editions), Atlas (trip panel beside the speed), Volt (electric arcs), Twin (two round dials), Cockpit (iDrive 7-style Journey card, speed and media), Media (a right-side now-playing overlay that leaves BMW's cluster visible), Aurum (the M8-style cluster in warm gold, with the Dusk Drive map in the middle, fuel/speed/gear on the left, and the Dusk Drive cover-and-lyrics media window with the news card below it on the right), Horizon (a weather-driven sky with a circular speed halo, the car's map slot, album cover, synced lyrics and a glass flight deck) or Nocturne (a black, windowless stage: blurred album art on the right, a sharp cover with lyrics, speed arcs on the left and the map in the middle) or Dusk (a weather-and-time sky behind the left speed arcs, fading into a black stage on the right with Nocturne's cover, lyrics and the Galatasaray scoreboard, and the map in the middle) or Dusk Drive (the same stage with a simpler left side: a 2x2 grid of glass cards for gear, speed, fuel and drive mode, a rotating English/Turkish technology/science/sport news card, and the weather line under the map level with the track progress bar) or Paw (a sunny dog park with the car's map slot, album cover and synced lyrics, trees, a sandy path and a tennis ball behind frosted glass cards, with a little dog on the cards), with shift lights, boost, temps, tyres, a G-meter, a 0-60 timer, Journey cards where a map used to be and an optional Ankara weather line",
   "version": "0.66.4",
   "vendor": "custom",
   "loggingId": "OAA1",
@@ -240,6 +240,10 @@
           "Cockpit"
         ],
         [
+          "media",
+          "Media"
+        ],
+        [
           "aurum",
           "Aurum"
         ],
@@ -358,6 +362,10 @@
           "Cockpit"
         ],
         [
+          "media",
+          "Media"
+        ],
+        [
           "aurum",
           "Aurum"
         ],
@@ -462,6 +470,10 @@
           "Cockpit"
         ],
         [
+          "media",
+          "Media"
+        ],
+        [
           "aurum",
           "Aurum"
         ],
@@ -564,6 +576,10 @@
         [
           "cockpit",
           "Cockpit"
+        ],
+        [
+          "media",
+          "Media"
         ],
         [
           "aurum",

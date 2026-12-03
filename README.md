@@ -1,7 +1,7 @@
 # Roiteam · Cluster Themes
 
 **Cluster Themes** turns the BMW iDrive 7 instrument cluster into a display you choose. Pick one of
-29 themes on the centre screen, or let Comfort / Sport / Eco Pro pick one for you. It is drawn over
+24 themes on the centre screen, or let Comfort / Sport / Eco Pro pick one for you. It is drawn over
 BMW's own cluster through [cluster-render](https://github.com/robertnisipeanu/idrive-apps), and it
 only reads from the car.
 
@@ -12,8 +12,9 @@ only reads from the car.
 
 ## Highlights
 
-- **29 themes**, from a GT3 race dash and a current M8-style cluster to a calm highway layout, an
-  80s digital dash, neon rings, gold minimalism, a sunny dog park behind glass cards and an iDrive 7-style three-card cockpit.
+- **24 themes**, from a GT3 race dash and a current M8-style cluster to a calm highway layout, an
+  80s digital dash, neon rings, gold minimalism, a sunny dog park behind glass cards, an iDrive 7-style three-card cockpit
+  and a right-side media overlay that leaves BMW's own cluster around it.
 - **The car's map slot in GT3, M view, Aurum, Paw, Horizon, Nocturne, Dusk and Dusk Drive.** Those eight open a window over the cluster's fixed map slot:
   BMW's own map, or the phone map from Maps on cluster (Waze, Apple Maps or Google Maps from CarPlay / Android Auto).
 - **A Journey card in the other themes.** Where a map window used to be, the theme shows average speed, range,
@@ -39,9 +40,9 @@ only reads from the car.
 - **Aurum: the M8 cluster in gold.** The M8-style cards, bowed rev blades and M stripes frame the Dusk Drive map in the
   middle; the fuel dial, speed, gear and drive mode move to the left card, and the right column carries the cover-and-lyrics
   media window with the news card below it.
-- **Now playing.** Sport, M view, Vector, Cockpit, Aurum, Paw, Horizon, Nocturne, Dusk and Dusk Drive show the car's own media:
+- **Now playing.** Sport, M view, Vector, Cockpit, Media, Aurum, Paw, Horizon, Nocturne, Dusk and Dusk Drive show the car's own media:
   title, artist, elapsed and remaining time; Sport, Vector and Cockpit also draw a record and progress line.
-  Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum look for the album cover in this order: the car's own COVER_FILE
+  Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view, Media and Aurum look for the album cover in this order: the car's own COVER_FILE
   (CarPlay's JPEG or Android Auto's PNG, no internet needed), then Deezer, iTunes and MusicBrainz/Cover Art Archive; they decode and cache it, and can show
   synced lyrics from LRCLIB (only the title and artist are sent): the current line and the next four beside the cover.
   Nocturne, Dusk and Dusk Drive also blur the cover across half the stage.
@@ -57,7 +58,7 @@ only reads from the car.
 - **Synced lyrics in Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum.** [LRCLIB](https://lrclib.net) (free, no key) returns the song's timed lines; only the
   title and artist are sent through the Store's internet uplink. The current line and the next four show beside the album
   cover, cached for the next time; when a song has no synced lyrics, its title and artist take that place instead.
-- **Album art in Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum.** The cover comes in this order: the car's own COVER_FILE
+- **Album art in Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view, Media and Aurum.** The cover comes in this order: the car's own COVER_FILE
   (the phone's artwork, no internet needed), then a Deezer search, the iTunes Search API and MusicBrainz/Cover Art Archive. A car cover
   that arrives late replaces an online one. The first answer is decoded on the car, cached as 128×128 RGBA and used sharp (and blurred in Nocturne, Dusk and Dusk Drive). Deezer and
   iTunes get only the title and artist; MusicBrainz also gets the album, at most one request a second.
@@ -90,6 +91,7 @@ only reads from the car.
 | **Volt** | Pikachu-yellow electric arcs that gather and reach further out as the speed climbs, with a rev ring and a little mascot. |
 | **Twin** | Two round dials: a speed arc on the left, a segmented rev arc around the gear on the right, and a calm centre column. |
 | **Cockpit** | An iDrive 7-style three-card view: a Journey card on the left, shift lights/speed/drive data in the middle, and now playing on the right. |
+| **Media** | A compact now-playing panel over the right-hand media area only: cover, title, artist, progress and times. BMW's speed, map and gauges stay visible around it. |
 | **Aurum** | The M8-style cluster in the warm gold palette: black cards, bowed rev blades and the M stripes frame the Dusk Drive map in the middle; the fuel dial, speed, gear and drive mode move to the left card, and the right column carries the Dusk Drive media window (album cover, five synced lyric lines and track times) with the news card below it. |
 | **Paw** | A sunny dog park, edge to edge: a blue sky with soft clouds, trees, a green meadow, a sandy path and a tennis ball, behind frosted glass cards. The centre card is the car's map slot with the next turn in its header; the left card is speed, gear and drive mode, the right card draws the album cover, with five synced lyric lines beside it and the theme's title, artist and progress below. Fuel/range, Ankara weather, 0-60 and tyre pressures sit in four glass cards, with clock, range and outside temperature in a glass bar, and a little dog that stands on the card tops while you drive and wanders when you stop. |
 | **Horizon** | A weather-driven sky, edge to edge: a sun or moon, stars, layered clouds, rain, snow, fog or a storm, with distant hills. A circular speed halo with speed and rpm arcs on the left, the map slot in the middle, album cover and five synced lyric lines on the right with the song and artist below, and a glass flight deck with Ankara weather, range, fuel, tyre pressures and the 0-60 timer. |
@@ -136,7 +138,7 @@ only reads from the car.
   <tr>
     <td align="center" width="33%"><img src="docs/images/cluster-dusk.png" width="100%" alt="Dusk theme"><br><sub><b>Dusk</b></sub></td>
     <td align="center" width="33%"><img src="docs/images/cluster-duskdrive.png" width="100%" alt="Dusk Drive theme"><br><sub><b>Dusk Drive</b></sub></td>
-    <td width="33%"></td>
+    <td align="center" width="33%"><img src="docs/images/cluster-media.png" width="100%" alt="Media overlay theme"><br><sub><b>Media</b></sub></td>
   </tr>
 </table>
 
@@ -149,7 +151,7 @@ only reads from the car.
 
 - **Navigation:** GT3, M view, Aurum, Paw, Horizon, Nocturne, Dusk and Dusk Drive open the car's map slot (BMW's map or the phone map from Maps on cluster); the other themes show a Journey card with average speed, range, outside temperature, the 0-60 best, fuel and the weather.
 - **Media:** now playing from the head unit, with title, artist and track progress in Vector,
-  Cockpit and Aurum. Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum draw the album cover
+  Cockpit, Media and Aurum. Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view, Media and Aurum draw the album cover
   (the car's own COVER_FILE first, then Deezer, iTunes and MusicBrainz) and can show synced lyrics from LRCLIB in the same
   card; Nocturne, Dusk and Dusk Drive also fill half the screen with a blurred copy.
 - **Engine and drive:** rpm, speed, gear and shifter programme, drive mode, boost, intake air,

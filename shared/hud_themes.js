@@ -348,6 +348,18 @@ const THEMES = {
         bg: [0, 0, 0, 255], panel: [0, 0, 0, 255], line: [70, 108, 154, 255], head: [28, 82, 158, 255],
         ink: [242, 248, 255, 255], accent: [94, 172, 255, 255], accent2: [166, 214, 255, 255], well: [0, 0, 0, 255],
     },
+    // Media (layout media.json): a small overlay over the right-hand media area only. The rest of BMW's
+    // cluster stays visible; black panel, cool BMW blue accent.
+    media: {
+        name: 'Media',
+        fg: [243, 246, 250, 255], dim: [148, 158, 174, 255], track: [38, 44, 54, 255], arc: [66, 146, 255, 255],
+        glow: 0, stripe: false,
+        bar: { low: [66, 146, 255], mid: [130, 205, 255], high: [255, 42, 42], midAt: 'shift' },
+        rev: { from: [66, 146, 255], to: [130, 205, 255] },
+        bg: [0, 0, 0, 255], panel: [0, 0, 0, 255], line: [62, 74, 92, 255], head: [10, 14, 20, 255],
+        ink: [243, 246, 250, 255], accent: [66, 146, 255, 255], accent2: [166, 214, 255, 255], well: [0, 0, 0, 255],
+        overlay: true,              // draws only its own area; BMW's cluster stays visible around it
+    },
 };
 // every theme: the shift-point red, used by "hot" (the gear and SHIFT at the shift point, the rev bar past it)
 Object.keys(THEMES).forEach((k) => { THEMES[k].hot = [255, 42, 42, 255]; });
