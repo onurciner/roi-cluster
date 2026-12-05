@@ -42,7 +42,7 @@ const CAR_RETRIES = 4;                      // a file that is still being writte
 const CAR_RETRY_MS = 300;
 const CAR_STALE_MS = 1500;                  // a reused name older than the track change is last song's picture
 const CAR_TICK_MS = 1000;                   // while the song plays, look again for a late car cover this often
-const USER_AGENT = 'ClusterThemes/0.66.4 (https://github.com/onurciner/roi-cluster)';
+const USER_AGENT = 'ClusterThemes/0.67.0 (https://github.com/onurciner/roi-cluster)';
 const SOURCES = ['COVER_FILE', 'Deezer', 'iTunes', 'MusicBrainz/Cover Art Archive'];
 
 function clean(v, max) {

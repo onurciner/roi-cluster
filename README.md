@@ -268,7 +268,7 @@ node bench/server.js                                             # cluster bench
 - Full development notes: [docs/cluster-themes.md](docs/cluster-themes.md)
 - Bench and signal controls: [bench/README.md](bench/README.md)
 
-The project is currently **0.66.4**.
+The project is currently **0.67.0**.
 
 ## Credits and licences
 

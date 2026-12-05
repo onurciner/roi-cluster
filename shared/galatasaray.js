@@ -31,7 +31,7 @@ const APPROX_MATCH_MS = 3 * 60 * 60 * 1000;
 const MAX_JSON = 1024 * 1024;
 const TIMEOUT_MS = 12000;
 const LOGO_RETRY_MS = 2 * 60 * 1000;
-const USER_AGENT = 'ClusterThemes/0.66.4 (https://github.com/onurciner/roi-cluster)';
+const USER_AGENT = 'ClusterThemes/0.67.0 (https://github.com/onurciner/roi-cluster)';
 const LOGO = 36;
 
 const isNum = (v) => typeof v === 'number' && isFinite(v);

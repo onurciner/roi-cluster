@@ -164,7 +164,7 @@ class Weather {
             this._schedule(this.everyMs);
         };
         this.net.get('https://api.open-meteo.com' + query, {
-            headers: { 'User-Agent': 'ClusterThemes/0.66.4', 'Accept': 'application/json' },
+            headers: { 'User-Agent': 'ClusterThemes/0.67.0', 'Accept': 'application/json' },
             limit: 200000, timeout: this.timeoutMs,
         }, (err, res) => {
             if (err) { finish(err); return; }

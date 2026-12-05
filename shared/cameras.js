@@ -29,7 +29,7 @@ const HOSTS = [
     { host: 'maps.mail.ru', path: '/osm/tools/overpass/api/interpreter' },
     { host: 'overpass-api.de', path: '/api/interpreter' },
 ];
-const UA = 'ClusterThemes/0.66.4 (iDrive 7 head-unit app; OpenStreetMap speed cameras)';
+const UA = 'ClusterThemes/0.67.0 (iDrive 7 head-unit app; OpenStreetMap speed cameras)';
 
 function isNum(v) { return typeof v === 'number' && isFinite(v); }
 function rad(d) { return d * Math.PI / 180; }

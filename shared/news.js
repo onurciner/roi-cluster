@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const Net = require('./net');
 
-const USER_AGENT = 'ClusterThemes/0.66.4 (https://github.com/onurciner/roi-cluster)';
+const USER_AGENT = 'ClusterThemes/0.67.0 (https://github.com/onurciner/roi-cluster)';
 const FETCH_MS = 30 * 60 * 1000;
 const ROTATE_MS = 60 * 1000;
 const RETRY_MS = 5 * 60 * 1000;

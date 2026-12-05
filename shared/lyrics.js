@@ -17,7 +17,7 @@ const path = require('path');
 const Net = require('./net');
 
 const API_HOST = 'lrclib.net';
-const USER_AGENT = 'ClusterThemes/0.66.4 (https://github.com/onurciner/roi-cluster)';
+const USER_AGENT = 'ClusterThemes/0.67.0 (https://github.com/onurciner/roi-cluster)';
 const TIMEOUT_MS = 12000;
 const CACHE_MAX = 40;
 const FOUND_TTL = 30 * 24 * 60 * 60 * 1000;    // a found song's lyrics change rarely
