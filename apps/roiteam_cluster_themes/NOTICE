@@ -77,6 +77,10 @@ Besides its own code, the app ships with:
    The guidance interface facts are from jaimeen77's Cluster Redline (jaimeen77-cmyk/apps, MPL-2.0);
    none of its code is used.
 
+13. The fixed speed cameras (cameras.js): data © OpenStreetMap contributors, available under the
+   Open Database License (ODbL), from OpenStreetMap's Overpass API (https://overpass-api.de).
+   Only the car's position is sent; the camera answer is cached on the car.
+
 ----------------------------------------------------------------------------------------------
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)

@@ -62,6 +62,7 @@ only reads from the car.
   (the phone's artwork, no internet needed), then a Deezer search, the iTunes Search API and MusicBrainz/Cover Art Archive. A car cover
   that arrives late replaces an online one. The first answer is decoded on the car, cached as 128×128 RGBA and used sharp (and blurred in Nocturne, Dusk and Dusk Drive). Deezer and
   iTunes get only the title and artist; MusicBrainz also gets the album, at most one request a second.
+- **Speed camera warning in Media.** Fixed cameras from OpenStreetMap; when one is within 1 km ahead, a red RADAR card appears over the left speed gauge and disappears after it is passed. Needs a GPS fix and internet for fresh camera data; the last answer is cached.
 - **A small media cache.** Saved covers stop at 60 files / 8 MB, lyrics at 40 songs, and older ones are pruned.
   The Map tab shows the size and has a **Clear cache** button; the current song stays on screen.
 - **Live car data.** Speed, gear and drive mode, revs, boost, oil and coolant, intake air, fuel,
@@ -235,7 +236,7 @@ Open **Cluster Themes** from the apps menu on the centre screen.
   from Maps on cluster (Waze, Apple Maps, Google Maps via CarPlay / Android Auto).
 - **Readouts:** GT3, M, Track, Drag, Rally, Retro 80s and Dyno have configurable readout slots.
 - **Settings:** units, clock and time zone, fuel tank size, redline, shift point, cold guard,
-  warnings, online news and its language, night colours, holiday editions, driver-camera space and demo data.
+  warnings, online news and its language, speed-camera warnings (Media overlay), night colours, holiday editions, driver-camera space and demo data.
 
 The app is read-only: it does not send anything to the car. Its log and diagnostic file live in
 `/var/opt/public/oap/oap_<uid>/data/` on the unit.

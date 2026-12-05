@@ -9,6 +9,16 @@
         "sendTasuRequest"
       ]
     },
+    "de.bmw.infotainment.GPSData": {
+      "attributes": {
+        "GPSPositionCAN": "rs",
+        "GPSPositionExtendedCAN": "rs",
+        "gpsRawData": "s"
+      },
+      "instances": [
+        "1"
+      ]
+    },
     "de.bmw.infotainment.KombiIF": {
       "attributes": {
         "statusRangeTankStatus": "rs"
@@ -101,6 +111,22 @@
       "instances": "Main_Instance",
       "methods": [
         "queryContent"
+      ]
+    },
+    "de.bmw.infotainment.navigation.navigationstatus.NavigationStatus": {
+      "attributes": {
+        "currentLocation": "rs"
+      },
+      "instances": [
+        "1"
+      ]
+    },
+    "de.bmw.infotainment.navigation.positioning.Positioning": {
+      "attributes": {
+        "currentLocation": "rs"
+      },
+      "instances": [
+        "Main_Instance"
       ]
     },
     "de.bmw.infotainment.navigation.projectedmodeguiding.ProjectedModeGuiding": {

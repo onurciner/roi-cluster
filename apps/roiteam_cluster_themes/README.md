@@ -8,7 +8,7 @@
 
 Working on it: [docs/cluster-themes.md](../../docs/cluster-themes.md).
 
-Redraws the whole instrument cluster in a theme of your choice. Open **Cluster Themes** from the apps menu on the center screen: its own page has the themes with pictures, the readouts, the badge, the map and Journey cards, warnings and settings. Album art comes from the car's own `COVER_FILE` first; lyrics, weather, news, the online art fallback and the Galatasaray scoreboard use the Store's internet uplink, and everything else works offline.
+Redraws the whole instrument cluster in a theme of your choice. Open **Cluster Themes** from the apps menu on the center screen: its own page has the themes with pictures, the readouts, the badge, the map and Journey cards, warnings and settings. Album art comes from the car's own `COVER_FILE` first; lyrics, weather, news, the online art fallback, speed-camera data and the Galatasaray scoreboard use the Store's internet uplink, and everything else works offline.
 
 <p align="center"><img src="../../docs/images/cluster-gt3.gif" width="900" alt="GT3 race dash"></p>
 
@@ -162,10 +162,11 @@ A partial overlay, not a full cluster: it draws only the now-playing panel over 
 - **Cover:** the car's own album art (CarPlay's JPEG or Android Auto's PNG, then the online fallback), with the vinyl placeholder while there is none.
 - **Text:** NOW PLAYING, then the title and artist, with *NO MEDIA / PLAY SOMETHING* while nothing plays.
 - **Progress:** a thin blue line with elapsed and remaining time.
+- **Speed camera:** fixed cameras from OpenStreetMap. When one is within 1 km ahead, a red **RADAR** card appears over the left speed gauge with its distance and limit; it disappears once the camera is passed or no longer ahead. Needs a GPS fix and the internet; the last camera answer is cached for offline driving.
 
 No holiday lights or DEMO tag are added to this layout, so nothing spills outside the panel.
 
-<p align="center"><img src="../../docs/images/cluster-media.png" width="900" alt="Media overlay theme"></p>
+<p align="center"><img src="../../docs/images/cluster-media-example.png" width="900" alt="Media overlay and radar warning on the original cluster"></p>
 
 ### Aurum
 
@@ -293,6 +294,7 @@ More themes are on the way.
 - **Scroll news headlines:** switches both news cards from three static lines to one smooth shader ticker at 55 px/s with soft edges. Off by default; needs **Show news (online)** on.
 - **Show lyrics (online):** Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view and Aurum media cards show the current synced lyric line and the next four from LRCLIB. On by default; only the song title and artist are sent, and the answer is cached. Needs the head unit's internet through the Store's uplink; plain (unsynced) lyrics are not shown. Saved lyrics are pruned to 40 songs.
 - **Show album art (car first):** Paw, Horizon, Nocturne, Dusk, Dusk Drive, M view, Media and Aurum take the album cover from the car's own COVER_FILE first, then from Deezer, iTunes and MusicBrainz/Cover Art Archive, and cache it. On by default; Deezer and iTunes get only the song title and artist; MusicBrainz also gets the album. The car's file works offline; the three online sources need the head unit's internet through the Store's uplink, and without it the car's COVER_FILE is still used, then the vinyl placeholder stays. Saved covers are pruned to 60 files / 8 MB.
+- **Speed camera warnings (online):** the Media overlay reads the car's GPS position and asks OpenStreetMap's Overpass API for fixed speed cameras within 50 km (cached in `cameras/cameras.json`). A camera within 1 km ahead shows a red RADAR card over the left speed gauge; nothing is drawn when no camera is ahead. On by default; needs the car's GPS fix and internet for fresh camera data, and works from the cache offline. Data © OpenStreetMap contributors.
 - **Badge:** the model name, like "BMW X3 M40i", as text in the theme's font (GT3 top left, Sport, M and Minimal top centre, where BMW puts its own). Off by default.
 - **Warnings:** oil, coolant and boost limits. A readout over its limit flashes red (oil 130°C and coolant 115°C by default, boost off).
 - **Test the shift lights:** runs the rpm up to the shift point for about 4 seconds while the car stands.

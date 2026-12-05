@@ -307,6 +307,8 @@ const News = require('./news');
 const Lyrics = require('./lyrics');
 const Covers = require('./covers');
 const MediaPlayer = require('./media_player');
+const { Location } = require('./location');
+const { Cameras } = require('./cameras');
 const Galatasaray = require('./galatasaray');
 const Screen = require('./screen');
 const badges = require('./badges');
@@ -332,7 +334,7 @@ const CLAIM_MS = 1000;
 
 const BOOST_SCALE = { factor: 0.01, offset: 0, invalid: 255 }; // see header comment
 // the widget types drawn as pixels (image layers, packed into sheets unless "own": true); the rest are shaders
-const IMAGE_TYPES = { text: true, scale: true, stripe: true, badge: true, gridlabels: true, icon: true, teamlogo: true, swatchimg: true, nav: true, garland: true };
+const IMAGE_TYPES = { text: true, scale: true, stripe: true, badge: true, gridlabels: true, icon: true, teamlogo: true, swatchimg: true, nav: true, garland: true, radar: true };
 const STATUS_ASK_MS = 2000;      // after a rebuild: ask cluster-render for its own status text
 // an image layer is "stalled" until its first pixels reach cluster-render, which after a rebuild takes a second or two
 // through the upload budget: normal. Only one still stalled this long is logged as a problem (and its recovery)
@@ -625,6 +627,14 @@ class HudApp {
         // BMW's MediaPlayer currentItemMetadata names the phone's own cover file (COVER_FILE): covers.js tries it first
         this.mediaPlayer = new MediaPlayer(ctx.signals, this.log, () => this._guard('media player', () => this._mediaPlayerChanged()));
         this.mediaPlayerSeen = '';        // the MediaPlayer title/artist/cover already used for this song
+        // the car's own position (GPSData / navigation) and the fixed speed cameras around it (cameras.js)
+        this.location = new Location(ctx.signals, this.log);
+        this.cameras = new Cameras({ dataDir: ctx.dataDir, log: this.log, location: () => this.location.state() });
+        this.cameras.onChange(() => this._guard('cameras', () => this._radarChanged()));
+        this.location.onChange(() => this._guard('location', () => { this.cameras.tick(); this._radarChanged(); }));
+        this.needsRadar = false;          // a shown widget uses the radar warning
+        this.radarAlert = null;
+        this.radarKey = '';
         // Dusk's Galatasaray scoreboard: the next match and its live score/minute (galatasaray.js)
         this.gs = new Galatasaray({ dataDir: ctx.dataDir }, this.log, () => this._guard('gs', () => this._gsChanged()));
         this.needsGs = false;
@@ -652,6 +662,10 @@ class HudApp {
             else if (key === 'weather') {
                 this._weatherWant();
                 this._weatherChanged();
+            } else if (key === 'speedCameras') {
+                this.cameras.setEnabled(this.setting('speedCameras') !== false);
+                this._radarWant();
+                this._radarChanged();
             } else if (key !== 'demo') this._rebuild(); else { this._status(); this._weatherChanged(); }
         });
     }
@@ -1008,6 +1022,7 @@ class HudApp {
         if (this.news) { this.news.start(); this._newsWant(); }
         if (this.lyrics) { this.lyrics.start(); this._lyricsWant(); }
         if (this.covers) { this.covers.start(); this._coversWant(); }
+        this._radarWant();
         if (this.mediaPlayer) this.mediaPlayer.start();
         if (this.covers && this.covers.net) this.log.info('network: ' + (this.covers.net.online() ? 'Store uplink lease found' : 'no uplink lease (using the system resolver)'));
         this.screen.start();
@@ -1094,6 +1109,8 @@ class HudApp {
         if (this.news) this._guard('news stop', () => this.news.stop());
         if (this.lyrics) this._guard('lyrics stop', () => this.lyrics.stop());
         if (this.covers) this._guard('covers stop', () => this.covers.stop());
+        if (this.location) this._guard('location stop', () => this.location.stop());
+        if (this.cameras) this._guard('cameras stop', () => this.cameras.stop());
         if (this.mediaPlayer) this._guard('media player stop', () => this.mediaPlayer.stop());
         if (this.gs) this._guard('gs stop', () => this.gs.stop());
         this.coverTex.clear();
@@ -1798,6 +1815,9 @@ class HudApp {
             case 'lyricNext4': return this._lyricDisplay().next4;
             case 'mediaElapsed': { const e = this._mediaElapsed(); return e === null ? '' : clockOf(e); }
             case 'mediaLeft': { const e = this._mediaElapsed(); return e === null ? '' : '-' + clockOf(this.media.total - e); }
+            case 'radarDist': return this.radarAlert ? radarDistance(this.radarAlert.dist) : '';
+            case 'radarLimit': return this.radarAlert && this.radarAlert.cam.limit ? String(this.radarAlert.cam.limit).toUpperCase() : '';
+            case 'radarName': return this.radarAlert ? this.radarAlert.cam.name : '';
             case 'newsHeadline': return this._newsDisplay().headline;
             case 'newsHeadline2': return this._newsDisplay().headline2;
             case 'newsHeadline3': return this._newsDisplay().headline3;
@@ -1997,9 +2017,10 @@ class HudApp {
         this.needsNews = false;
         this.needsLyrics = false;
         this.needsCovers = false;
+        this.needsRadar = false;
         this.needsGs = false;
         if (name === 'off') {
-            this._wazeWant(); this._weatherWant(); this._newsWant(); this._lyricsWant(); this._coversWant(); this._gsWant();
+            this._wazeWant(); this._weatherWant(); this._newsWant(); this._lyricsWant(); this._coversWant(); this._radarWant(); this._gsWant();
             this.problem = null; this.layoutTheme = null; this.needsBoost = false; this.needsIntake = false; this.needsHv = false; this.needsFuel = false;
             this.log.info('off: nothing drawn, BMW\'s own ' + (this.target === 'panel' ? 'cluster' : 'HUD') + ' shows');
             return;
@@ -2008,7 +2029,7 @@ class HudApp {
         try { layout = this.layouts.load(name); } catch (e) {
             this.problem = e.message;
             this.log.warn('layout "' + name + '" unusable (' + e.message + '); showing nothing');
-            this._wazeWant(); this._weatherWant(); this._newsWant(); this._lyricsWant(); this._coversWant(); this._gsWant();
+            this._wazeWant(); this._weatherWant(); this._newsWant(); this._lyricsWant(); this._coversWant(); this._radarWant(); this._gsWant();
             return;
         }
         this.problem = null;
@@ -2050,6 +2071,9 @@ class HudApp {
         // the album cover is only fetched when the layout draws one (Nocturne)
         this.needsCovers = shown.some((w) => w.type === 'coverbg' || w.type === 'coverart');
         this._coversWant();
+        // fixed speed cameras: only while the shown layout has a radar warning widget
+        this.needsRadar = shown.some((w) => w.type === 'radar');
+        this._radarWant();
         // the Galatasaray scoreboard is only fetched while Dusk shows its {{gs...}} texts
         this.needsGs = shown.some((w) => typeof w.text === 'string' && /\{\{gs(Home|Away|Score|Info)\}\}/.test(w.text));
         this._gsWant();
@@ -2301,6 +2325,7 @@ class HudApp {
             this._blit(x, null, buf);
             x.px = buf;
         }
+        else if (w.type === 'radar') this._radarPaint(x);
         else if (w.type === 'sdash') {
             c.uniform(ref, 'u_size', [w.w, w.h]);
             c.uniform(ref, 'u_geo', w.geo);
@@ -2939,6 +2964,45 @@ class HudApp {
         if (on) this._coversTrack();
     }
 
+    /** Speed-camera warnings: read the car's position and the fixed cameras only while a radar widget is shown. */
+    _radarWant() {
+        if (!this.location || !this.cameras) return;
+        const on = !!(this.started && this.setting('speedCameras') !== false && this.needsRadar === true && this.activeName !== 'off');
+        if (on) {
+            if (!this.location.started) this.location.start();
+            if (!this.cameras.started) this.cameras.start(true); else this.cameras.setEnabled(true);
+            this.cameras.tick();
+            this._radarChanged();
+        } else {
+            if (this.location.started) this.location.stop();
+            if (this.cameras.started) this.cameras.stop();
+            this.radarAlert = null; this.radarKey = '';
+            this.widgets.forEach((x) => { if (x.w.type === 'radar') this._radarPaint(x); });
+        }
+    }
+
+    /** The nearest camera ahead (cameras.js alert) changed: repaint the warning card. */
+    _radarChanged() {
+        if (!this.cameras) return;
+        const st = this.location ? this.location.state() : null;
+        const alert = this.setting('speedCameras') === false ? null : this.cameras.alert(st);
+        const key = alert ? [alert.cam.id, Math.round(alert.dist / 10), alert.cam.limit, alert.cam.type].join('|') : '';
+        if (key === this.radarKey) return;
+        this.radarKey = key;
+        this.radarAlert = alert;
+        this.widgets.forEach((x) => { if (x.w.type === 'radar') this._radarPaint(x); });
+    }
+
+    /** Paint one radar widget: a red warning card while a camera is ahead, transparent otherwise. */
+    _radarPaint(x) {
+        const w = x.w;
+        const buf = this.radarAlert && this.setting('speedCameras') !== false
+            ? radarBuffer(w, this.radarAlert, this.theme)
+            : Buffer.alloc(w.w * w.h * 4, 0);
+        x.radarKey = this.radarKey;
+        this._blitDiff(x, buf);
+    }
+
     /** BMW MediaPlayer's metadata when it names the song HmiMediaState shows (CarPlay first, then newest). */
     _mediaPlayerTrack() {
         if (!this.mediaPlayer || !this.media || !this.media.title) return null;
@@ -3074,6 +3138,8 @@ class HudApp {
         if (sw === '!newsScroll') return this.setting('newsScroll') !== true;
         if (sw === 'nav') return this.navShown === true;
         if (sw === '!nav') return this.navShown !== true;
+        if (sw === 'radar') return !!this.radarAlert;
+        if (sw === '!radar') return !this.radarAlert;
         return true;
     }
 
@@ -3174,6 +3240,7 @@ class HudApp {
             x.c.uniform(x.ref, 'u_shift', [shift]);
             x.c.uniform(x.ref, 'u_show', [show ? 1 : 0]);
         } else if (w.type === 'nav') this._navUpdate(x, now, force);
+        else if (w.type === 'radar') { if (x.radarKey !== this.radarKey) this._radarPaint(x); }
         else if (w.type === 'garland') this._garlandTick(x, now);
         else if (w.type === 'icon' && w.showWhen) {
             // a toggleable icon (the map-off compass, the weather condition): clear or repaint it when its switch flips
@@ -3619,6 +3686,61 @@ class HudApp {
     }
 }
 
+/** "350 m", "1.0 km" for the radar card. */
+function radarDistance(m) {
+    return m < 950 ? Math.max(10, Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1) + ' km';
+}
+
+/** A rounded rectangle in straight RGBA; inset 0 paints the border, a later inset paints the face. */
+function paintRound(buf, w, h, inset, color) {
+    const r = Math.max(0, 12 - inset), x0 = inset, y0 = inset, x1 = w - 1 - inset, y1 = h - 1 - inset;
+    for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+            const dx = x < x0 + r ? x0 + r - x : x > x1 - r ? x - (x1 - r) : 0;
+            const dy = y < y0 + r ? y0 + r - y : y > y1 - r ? y - (y1 - r) : 0;
+            if (dx * dx + dy * dy > r * r) continue;
+            const o = (y * w + x) * 4;
+            buf[o] = color[0]; buf[o + 1] = color[1]; buf[o + 2] = color[2]; buf[o + 3] = color[3] === undefined ? 255 : color[3];
+        }
+    }
+}
+
+/** Draw text over an RGBA card (straight alpha). */
+function blendText(card, w, h, text, font, color, x, y) {
+    const src = textRaster.drawText(w, h, text, { font: font, color: color, x: x, offsetY: y });
+    for (let i = 0; i < src.length; i += 4) {
+        const sa = src[i + 3] / 255;
+        if (!sa) continue;
+        const da = card[i + 3] / 255, oa = sa + da * (1 - sa);
+        if (!oa) continue;
+        card[i] = Math.round((src[i] * sa + card[i] * da * (1 - sa)) / oa);
+        card[i + 1] = Math.round((src[i + 1] * sa + card[i + 1] * da * (1 - sa)) / oa);
+        card[i + 2] = Math.round((src[i + 2] * sa + card[i + 2] * da * (1 - sa)) / oa);
+        card[i + 3] = Math.round(oa * 255);
+    }
+}
+
+/** The speed-camera warning card: red panel, distance and the camera's limit. */
+function radarBuffer(w, alert, theme) {
+    const buf = Buffer.alloc(w.w * w.h * 4, 0);
+    paintRound(buf, w.w, w.h, 0, theme.hot);
+    paintRound(buf, w.w, w.h, 2, [24, 5, 7, 238]);
+    // a red accent bar on the left
+    for (let y = 14; y < w.h - 14; y++) for (let x = 6; x < 11; x++) {
+        const o = (y * w.w + x) * 4;
+        buf[o] = theme.hot[0]; buf[o + 1] = theme.hot[1]; buf[o + 2] = theme.hot[2]; buf[o + 3] = 255;
+    }
+    const title = alert.cam.type === 'average' ? 'AVG RADAR' : 'RADAR';
+    blendText(buf, w.w, w.h, title, 'v_label', theme.hot, 16, 8);
+    blendText(buf, w.w, w.h, radarDistance(alert.dist), 'r_label', theme.fg, 16, 33);
+    if (alert.cam.limit) {
+        const text = 'LIMIT ' + String(alert.cam.limit).toUpperCase();
+        const tw = textRaster.measure(text, 'v_label');
+        blendText(buf, w.w, w.h, text, 'v_label', theme.hot, Math.max(16, w.w - 14 - tw), 10);
+    }
+    return buf;
+}
+
 /** A theme with its whites and greys (any colour with little tint) at k brightness; colours keep theirs. */
 function dimTheme(theme, k) {
     const out = {};
@@ -3635,3 +3757,4 @@ function pad2(n) { return n < 10 ? '0' + n : String(n); }
 function mib(bytes) { return (bytes / 1048576).toFixed(1) + ' MiB'; }
 
 module.exports = HudApp;
+module.exports.radarBuffer = radarBuffer;

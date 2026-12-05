@@ -807,6 +807,28 @@
     },
     "16": {
      "type": "checkBox",
+     "name": "SET_SPEEDCAMERAS",
+     "properties": {
+      "Visible": {
+       "value": 1,
+       "type": "UInt"
+      },
+      "Focusable": {
+       "value": 2,
+       "type": "UInt"
+      }
+     },
+     "rows": [
+      {
+       "Text": {
+        "value": "SID_ROITEAM_CLUSTER_THEMES_SET_SPEEDCAMERAS",
+        "type": "StringId"
+       }
+      }
+     ]
+    },
+    "17": {
+     "type": "checkBox",
      "name": "SET_NEWS",
      "properties": {
       "Visible": {
@@ -827,7 +849,7 @@
       }
      ]
     },
-    "17": {
+    "18": {
      "type": "dropDownMenu",
      "name": "SET_NEWSLANG",
      "rows": [
@@ -855,7 +877,7 @@
       }
      }
     },
-    "18": {
+    "19": {
      "type": "checkBox",
      "name": "SET_NEWSSCROLL",
      "properties": {
@@ -877,7 +899,7 @@
       }
      ]
     },
-    "19": {
+    "20": {
      "type": "checkBox",
      "name": "SET_LYRICS",
      "properties": {
@@ -899,7 +921,7 @@
       }
      ]
     },
-    "20": {
+    "21": {
      "type": "checkBox",
      "name": "SET_COVERART",
      "properties": {
@@ -921,7 +943,7 @@
       }
      ]
     },
-    "21": {
+    "22": {
      "type": "dropDownMenu",
      "name": "SET_NAVDIRECTIONS",
      "rows": [
@@ -955,7 +977,7 @@
       }
      }
     },
-    "22": {
+    "23": {
      "type": "dropDownMenu",
      "name": "SET_UNITS",
      "rows": [
@@ -983,7 +1005,7 @@
       }
      }
     },
-    "23": {
+    "24": {
      "type": "dropDownMenu",
      "name": "SET_CLOCK",
      "rows": [
@@ -1011,7 +1033,7 @@
       }
      }
     },
-    "24": {
+    "25": {
      "type": "dropDownMenu",
      "name": "SET_TIMEZONE",
      "rows": [
@@ -1423,7 +1445,7 @@
       }
      }
     },
-    "25": {
+    "26": {
      "type": "dropDownMenu",
      "name": "SET_TANKLITRES",
      "rows": [
@@ -1925,7 +1947,7 @@
       }
      }
     },
-    "26": {
+    "27": {
      "type": "dropDownMenu",
      "name": "SET_REDLINE",
      "rows": [
@@ -1971,7 +1993,7 @@
       }
      }
     },
-    "27": {
+    "28": {
      "type": "dropDownMenu",
      "name": "SET_SHIFTBEFORE",
      "rows": [
@@ -2029,7 +2051,7 @@
       }
      }
     },
-    "28": {
+    "29": {
      "type": "checkBox",
      "name": "SET_COLDGUARD",
      "properties": {
@@ -2051,7 +2073,7 @@
       }
      ]
     },
-    "29": {
+    "30": {
      "type": "dropDownMenu",
      "name": "SET_SHIFTCUE",
      "rows": [
@@ -2079,7 +2101,7 @@
       }
      }
     },
-    "30": {
+    "31": {
      "type": "checkBox",
      "name": "SET_SMARTTEMPS",
      "properties": {
@@ -2101,7 +2123,7 @@
       }
      ]
     },
-    "31": {
+    "32": {
      "type": "checkBox",
      "name": "SET_SHOWBOOST",
      "properties": {
@@ -2123,7 +2145,7 @@
       }
      ]
     },
-    "32": {
+    "33": {
      "type": "checkBox",
      "name": "SET_CAMERANOTCH",
      "properties": {
@@ -2145,7 +2167,7 @@
       }
      ]
     },
-    "33": {
+    "34": {
      "type": "dropDownMenu",
      "name": "SET_HOLIDAY",
      "rows": [
@@ -2197,7 +2219,7 @@
       }
      }
     },
-    "34": {
+    "35": {
      "type": "dropDownMenu",
      "name": "SET_WARNOIL",
      "rows": [
@@ -2273,7 +2295,7 @@
       }
      }
     },
-    "35": {
+    "36": {
      "type": "dropDownMenu",
      "name": "SET_WARNCOOLANT",
      "rows": [
@@ -2331,7 +2353,7 @@
       }
      }
     },
-    "36": {
+    "37": {
      "type": "dropDownMenu",
      "name": "SET_WARNBOOST",
      "rows": [
@@ -2395,7 +2417,7 @@
       }
      }
     },
-    "37": {
+    "38": {
      "type": "checkBox",
      "name": "SET_GFLIPLAT",
      "properties": {
@@ -2417,7 +2439,7 @@
       }
      ]
     },
-    "38": {
+    "39": {
      "type": "checkBox",
      "name": "SET_GFLIPLONG",
      "properties": {
@@ -2439,7 +2461,7 @@
       }
      ]
     },
-    "39": {
+    "40": {
      "type": "dropDownMenu",
      "name": "SET_GRANGE",
      "rows": [
@@ -2485,7 +2507,7 @@
       }
      }
     },
-    "40": {
+    "41": {
      "type": "dropDownMenu",
      "name": "SET_GTRAIL",
      "rows": [
@@ -2525,7 +2547,7 @@
       }
      }
     },
-    "41": {
+    "42": {
      "type": "dropDownMenu",
      "name": "SET_NIGHTDIM",
      "rows": [
@@ -2553,7 +2575,7 @@
       }
      }
     },
-    "42": {
+    "43": {
      "type": "dropDownMenu",
      "name": "SET_BADGE",
      "rows": [
@@ -2923,7 +2945,7 @@
       }
      }
     },
-    "43": {
+    "44": {
      "type": "checkBox",
      "name": "SET_BADGEBMW",
      "properties": {
@@ -2945,7 +2967,7 @@
       }
      ]
     },
-    "44": {
+    "45": {
      "type": "dropDownMenu",
      "name": "SET_DEMO",
      "rows": [
@@ -2979,7 +3001,7 @@
       }
      }
     },
-    "45": {
+    "46": {
      "type": "button",
      "name": "REPO_CREDITS",
      "properties": {
@@ -3005,7 +3027,7 @@
       }
      ]
     },
-    "46": {
+    "47": {
      "type": "title",
      "name": "SETTINGS_TITLE",
      "rows": [

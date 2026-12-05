@@ -46,6 +46,7 @@ const TYPES = {
     ribbon: ['curve', 'span'],
     deco: [],
     nav: [],
+    radar: [],
     volt: ['signal', 'min', 'max'],
     aurum: [],
     park: [],

@@ -48,7 +48,9 @@
     "shift_cue.js",
     "smart_temps.js",
     "hud_holiday.js",
-    "garland.js"
+    "garland.js",
+    "location.js",
+    "cameras.js"
   ],
   "signals": {
     "de.bmw.infotainment.vehicle.CDS": {
@@ -145,6 +147,29 @@
       "_optional": "Vector's next turn: whether Android Auto is guiding",
       "_instances": "AndroidAutoProjectedManagerInst1",
       "projectedGuidanceActive": "rs"
+    },
+    "de.bmw.infotainment.GPSData": {
+      "_optional": "the car's position for speed-camera warnings",
+      "_instances": [
+        "1"
+      ],
+      "GPSPositionCAN": "rs",
+      "GPSPositionExtendedCAN": "rs",
+      "gpsRawData": "s"
+    },
+    "de.bmw.infotainment.navigation.positioning.Positioning": {
+      "_optional": "the navigation position for speed-camera warnings",
+      "_instances": [
+        "Main_Instance"
+      ],
+      "currentLocation": "rs"
+    },
+    "de.bmw.infotainment.navigation.navigationstatus.NavigationStatus": {
+      "_optional": "the navigation position for speed-camera warnings",
+      "_instances": [
+        "1"
+      ],
+      "currentLocation": "rs"
     }
   },
   "screens": [
@@ -616,6 +641,12 @@
     {
       "key": "weather",
       "label": "Ankara weather (online)",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "speedCameras",
+      "label": "Speed camera warnings (online)",
       "type": "bool",
       "default": true
     },
